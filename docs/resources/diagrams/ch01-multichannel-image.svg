@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">彩色图像的多通道数值表示</title>
+  <desc id="desc">左侧是一幅由像素网格组成的彩色汽车示意图，右侧展示红、绿、蓝三个通道分别保存的数值。一个红色像素可以表示为 R 等于 230、G 等于 35、B 等于 35，整幅 RGB 图像组成高度乘宽度乘 3 的数组。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #475569; }
+      .panel-title { font-size: 24px; font-weight: 700; }
+      .label { font-size: 21px; }
+      .small { font-size: 17px; fill: #475569; }
+      .number { font-family: Consolas,"Courier New",monospace; font-size: 20px; fill: #334155; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">彩色图像如何表示为数值数组</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">画面由像素网格组成；RGB 图像的每个像素分别保存红、绿、蓝三个通道值</text>
+
+  <rect class="panel" x="40" y="115" width="420" height="525" rx="16"/>
+  <rect class="panel" x="500" y="115" width="660" height="525" rx="16"/>
+
+  <!-- 左：像素画面 -->
+  <text class="panel-title" x="250" y="155" text-anchor="middle">我们看到的画面</text>
+  <text class="small" x="250" y="183" text-anchor="middle">每个小方格是一个像素</text>
+
+  <g transform="translate(122 215)" stroke="#ffffff" stroke-width="1.2">
+    <!-- 天空 -->
+    <g fill="#bfdbfe">
+      <rect x="0" y="0" width="32" height="32"/><rect x="32" y="0" width="32" height="32"/><rect x="64" y="0" width="32" height="32"/><rect x="96" y="0" width="32" height="32"/><rect x="128" y="0" width="32" height="32"/><rect x="160" y="0" width="32" height="32"/><rect x="192" y="0" width="32" height="32"/><rect x="224" y="0" width="32" height="32"/>
+      <rect x="0" y="32" width="32" height="32"/><rect x="32" y="32" width="32" height="32"/><rect x="64" y="32" width="32" height="32"/><rect x="96" y="32" width="32" height="32"/><rect x="128" y="32" width="32" height="32"/><rect x="160" y="32" width="32" height="32"/><rect x="192" y="32" width="32" height="32"/><rect x="224" y="32" width="32" height="32"/>
+      <rect x="0" y="64" width="32" height="32"/><rect x="32" y="64" width="32" height="32"/><rect x="192" y="64" width="32" height="32"/><rect x="224" y="64" width="32" height="32"/>
+      <rect x="0" y="96" width="32" height="32"/><rect x="224" y="96" width="32" height="32"/>
+    </g>
+    <!-- 红色汽车 -->
+    <g fill="#f87171">
+      <rect x="64" y="64" width="32" height="32"/><rect x="96" y="64" width="32" height="32"/><rect x="128" y="64" width="32" height="32"/><rect x="160" y="64" width="32" height="32"/>
+      <rect x="32" y="96" width="32" height="32"/><rect x="64" y="96" width="32" height="32"/><rect x="96" y="96" width="32" height="32"/><rect x="128" y="96" width="32" height="32"/><rect x="160" y="96" width="32" height="32"/><rect x="192" y="96" width="32" height="32"/>
+    </g>
+    <!-- 地面 -->
+    <g fill="#bbf7d0">
+      <rect x="0" y="128" width="32" height="32"/><rect x="32" y="128" width="32" height="32"/><rect x="96" y="128" width="32" height="32"/><rect x="192" y="128" width="32" height="32"/><rect x="224" y="128" width="32" height="32"/>
+      <rect x="0" y="160" width="32" height="32"/><rect x="32" y="160" width="32" height="32"/><rect x="64" y="160" width="32" height="32"/><rect x="96" y="160" width="32" height="32"/><rect x="128" y="160" width="32" height="32"/><rect x="160" y="160" width="32" height="32"/><rect x="192" y="160" width="32" height="32"/><rect x="224" y="160" width="32" height="32"/>
+    </g>
+    <!-- 车轮 -->
+    <g fill="#475569">
+      <rect x="64" y="128" width="32" height="32"/><rect x="128" y="128" width="32" height="32"/><rect x="160" y="128" width="32" height="32"/>
+    </g>
+    <!-- 选中一个红色像素 -->
+    <rect x="64" y="64" width="32" height="32" fill="none" stroke="#7c3aed" stroke-width="4"/>
+  </g>
+  <rect x="122" y="215" width="256" height="192" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text class="small" x="250" y="440" text-anchor="middle">宽度 W：每行有多少个像素</text>
+  <text class="small" x="250" y="470" text-anchor="middle">高度 H：每列有多少个像素</text>
+  <rect x="105" y="510" width="290" height="70" rx="10" fill="#f5f3ff"/>
+  <text class="label" x="250" y="540" text-anchor="middle">紫色框：一个红色像素</text>
+  <text class="small" x="250" y="566" text-anchor="middle">它在三个通道中各有一个数值</text>
+  <text class="small" x="250" y="615" text-anchor="middle">放大后仍是离散的数值网格</text>
+
+  <!-- 右：三个通道 -->
+  <text class="panel-title" x="830" y="155" text-anchor="middle">计算机保存的三个通道</text>
+  <text class="small" x="830" y="183" text-anchor="middle">下列数值仅用于说明表示方式</text>
+
+  <g>
+    <rect x="530" y="210" width="180" height="238" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="740" y="210" width="180" height="238" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <rect x="950" y="210" width="180" height="238" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text class="panel-title" x="620" y="250" text-anchor="middle" fill="#b91c1c">R：红色通道</text>
+    <text class="panel-title" x="830" y="250" text-anchor="middle" fill="#15803d">G：绿色通道</text>
+    <text class="panel-title" x="1040" y="250" text-anchor="middle" fill="#1d4ed8">B：蓝色通道</text>
+    <text class="number" x="620" y="310" text-anchor="middle">230   35   35</text>
+    <text class="number" x="620" y="352" text-anchor="middle">218   28   28</text>
+    <text class="number" x="620" y="394" text-anchor="middle">245   60   60</text>
+    <text class="number" x="830" y="310" text-anchor="middle"> 35   35   35</text>
+    <text class="number" x="830" y="352" text-anchor="middle"> 28   28   28</text>
+    <text class="number" x="830" y="394" text-anchor="middle"> 60   60   60</text>
+    <text class="number" x="1040" y="310" text-anchor="middle"> 35   35   35</text>
+    <text class="number" x="1040" y="352" text-anchor="middle"> 28   28   28</text>
+    <text class="number" x="1040" y="394" text-anchor="middle"> 60   60   60</text>
+    <text class="small" x="620" y="428" text-anchor="middle">数值越大，红色越强</text>
+    <text class="small" x="830" y="428" text-anchor="middle">数值越大，绿色越强</text>
+    <text class="small" x="1040" y="428" text-anchor="middle">数值越大，蓝色越强</text>
+  </g>
+
+  <!-- 单像素示例与数组形状 -->
+  <rect x="550" y="480" width="560" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="575" y="496" width="30" height="30" rx="4" fill="#f87171" stroke="#b91c1c"/>
+  <text class="label" x="625" y="520">选中像素：(R, G, B) = (230, 35, 35)</text>
+
+  <rect x="550" y="560" width="560" height="58" rx="12" fill="#eff6ff"/>
+  <text class="panel-title" x="830" y="598" text-anchor="middle">整幅图的数组形状：H × W × 3</text>
+
+  <text class="label" x="600" y="684" text-anchor="middle">彩色显示是三个通道的合成结果；模型接收的是按高度、宽度和通道组织的数值</text>
+</svg>

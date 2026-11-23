@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">交叉熵如何推动学习</title>
+  <desc id="desc">真实类别概率越高，损失越小；反向传播再把误差信号传给参数</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 18px; }
+      .small { font-size: 16px; fill: #475569; }
+      .code { font-family: Consolas,"Courier New",monospace; font-size: 18px; fill: #334155; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">交叉熵如何推动学习</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">真实类别概率越高，损失越小；反向传播再把误差信号传给参数</text>
+  <rect x="40.0" y="120" width="235.0" height="395" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="157.5" y="160" text-anchor="middle" fill="#1d4ed8">网络输出</text>
+  <text class="label" x="157.5" y="215" text-anchor="middle">各类别 logits</text>
+  <text class="label" x="157.5" y="267" text-anchor="middle"></text>
+  <text class="label" x="157.5" y="319" text-anchor="middle">经过 softmax</text>
+  <text class="label" x="157.5" y="371" text-anchor="middle">变成概率</text>
+  <path class="arrow" d="M285.0 318 H325.0"/>
+  <rect x="335.0" y="120" width="235.0" height="395" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text class="panel-title" x="452.5" y="160" text-anchor="middle" fill="#0f766e">读取真实类别</text>
+  <text class="label" x="452.5" y="215" text-anchor="middle">只取真实类别</text>
+  <text class="label" x="452.5" y="267" text-anchor="middle">对应的概率 p</text>
+  <text class="label" x="452.5" y="319" text-anchor="middle"></text>
+  <text class="label" x="452.5" y="371" text-anchor="middle">L = −ln(p)</text>
+  <path class="arrow" d="M580.0 318 H620.0"/>
+  <rect x="630.0" y="120" width="235.0" height="395" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="747.5" y="160" text-anchor="middle" fill="#c2410c">概率与损失</text>
+  <text class="label" x="747.5" y="215" text-anchor="middle">p = 0.05</text>
+  <text class="label" x="747.5" y="267" text-anchor="middle">L ≈ 2.996</text>
+  <text class="label" x="747.5" y="319" text-anchor="middle"></text>
+  <text class="label" x="747.5" y="371" text-anchor="middle">p = 0.80</text>
+  <text class="label" x="747.5" y="423" text-anchor="middle">L ≈ 0.223</text>
+  <path class="arrow" d="M875.0 318 H915.0"/>
+  <rect x="925.0" y="120" width="235.0" height="395" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="panel-title" x="1042.5" y="160" text-anchor="middle" fill="#6d28d9">反向更新</text>
+  <text class="label" x="1042.5" y="215" text-anchor="middle">计算梯度</text>
+  <text class="label" x="1042.5" y="267" text-anchor="middle">调整各层参数</text>
+  <text class="label" x="1042.5" y="319" text-anchor="middle"></text>
+  <text class="label" x="1042.5" y="371" text-anchor="middle">提高真实类别</text>
+  <text class="label" x="1042.5" y="423" text-anchor="middle">下次预测概率</text>
+  <rect x="40" y="552" width="1120" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="600" y="591" text-anchor="middle">交叉熵不是直接比较所有像素，而是重点监督真实类别的预测概率</text>
+</svg>

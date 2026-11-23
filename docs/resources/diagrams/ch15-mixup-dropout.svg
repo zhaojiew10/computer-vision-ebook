@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Mixup 与 Dropout</title>
+  <desc id="desc">一个在输入与标签上混合样本，另一个在训练时随机屏蔽激活</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 18px; }
+      .small { font-size: 16px; fill: #475569; }
+      .code { font-family: Consolas,"Courier New",monospace; font-size: 18px; fill: #334155; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">Mixup 与 Dropout</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">一个在输入与标签上混合样本，另一个在训练时随机屏蔽激活</text>
+  <rect x="40.0" y="120" width="333.3" height="395" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="206.7" y="160" text-anchor="middle" fill="#1d4ed8">Mixup 输入</text>
+  <text class="code" x="206.7" y="215" text-anchor="middle">x = λx₁+(1−λ)x₂</text>
+  <text class="code" x="206.7" y="267" text-anchor="middle">y = λy₁+(1−λ)y₂</text>
+  <text class="code" x="206.7" y="319" text-anchor="middle"></text>
+  <text class="code" x="206.7" y="371" text-anchor="middle">λ = 0.7</text>
+  <text class="code" x="206.7" y="423" text-anchor="middle">样本1占70%，样本2占30%</text>
+  <path class="arrow" d="M383.3 318 H423.3"/>
+  <rect x="433.3" y="120" width="333.3" height="395" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text class="panel-title" x="600.0" y="160" text-anchor="middle" fill="#0f766e">学习柔和边界</text>
+  <text class="label" x="457.3" y="215" text-anchor="start">模型不再只看到</text>
+  <text class="label" x="457.3" y="267" text-anchor="start">离散的单一样本</text>
+  <text class="label" x="457.3" y="319" text-anchor="start"></text>
+  <text class="label" x="457.3" y="371" text-anchor="start">还要适应样本之间</text>
+  <text class="label" x="457.3" y="423" text-anchor="start">连续变化的组合</text>
+  <path class="arrow" d="M776.7 318 H816.7"/>
+  <rect x="826.7" y="120" width="333.3" height="395" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="993.3" y="160" text-anchor="middle" fill="#c2410c">Dropout 掩码</text>
+  <text class="code" x="993.3" y="215" text-anchor="middle">原激活：2  4  6  8</text>
+  <text class="code" x="993.3" y="267" text-anchor="middle">掩码：  0  1  0  1</text>
+  <text class="code" x="993.3" y="319" text-anchor="middle">保留：  0  8  0 16</text>
+  <text class="code" x="993.3" y="371" text-anchor="middle"></text>
+  <text class="code" x="993.3" y="423" text-anchor="middle">训练随机，评估关闭</text>
+  <rect x="40" y="552" width="1120" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="600" y="591" text-anchor="middle">两者都用于改善泛化，但作用位置不同；过强的混合或丢弃都可能造成欠拟合</text>
+</svg>

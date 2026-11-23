@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">VAE 的概率潜在空间</title>
+  <desc id="desc">编码器输出分布参数，采样得到 z，再用 KL 项组织整个空间</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 18px; }
+      .small { font-size: 16px; fill: #475569; }
+      .code { font-family: Consolas,"Courier New",monospace; font-size: 18px; fill: #334155; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">VAE 的概率潜在空间</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">编码器输出分布参数，采样得到 z，再用 KL 项组织整个空间</text>
+  <rect x="40.0" y="120" width="333.3" height="395" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="206.7" y="160" text-anchor="middle" fill="#1d4ed8">编码分布</text>
+  <text class="label" x="206.7" y="215" text-anchor="middle">输入 x</text>
+  <text class="label" x="206.7" y="267" text-anchor="middle">输出 μ 和 σ</text>
+  <text class="label" x="206.7" y="319" text-anchor="middle"></text>
+  <text class="label" x="206.7" y="371" text-anchor="middle">表示可能编码的</text>
+  <text class="label" x="206.7" y="423" text-anchor="middle">一个范围，而非单点</text>
+  <path class="arrow" d="M383.3 318 H423.3"/>
+  <rect x="433.3" y="120" width="333.3" height="395" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text class="panel-title" x="600.0" y="160" text-anchor="middle" fill="#0f766e">采样与解码</text>
+  <text class="label" x="600.0" y="215" text-anchor="middle">ε ~ N(0,I)</text>
+  <text class="label" x="600.0" y="267" text-anchor="middle">z = μ + σε</text>
+  <text class="label" x="600.0" y="319" text-anchor="middle"></text>
+  <text class="label" x="600.0" y="371" text-anchor="middle">重参数化保留</text>
+  <text class="label" x="600.0" y="423" text-anchor="middle">通往 μ、σ 的梯度</text>
+  <path class="arrow" d="M776.7 318 H816.7"/>
+  <rect x="826.7" y="120" width="333.3" height="395" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="993.3" y="160" text-anchor="middle" fill="#c2410c">先验与 KL</text>
+  <text class="label" x="993.3" y="215" text-anchor="middle">预设先验 N(0,I)</text>
+  <text class="label" x="993.3" y="267" text-anchor="middle"></text>
+  <text class="label" x="993.3" y="319" text-anchor="middle">KL 衡量学习分布</text>
+  <text class="label" x="993.3" y="371" text-anchor="middle">与先验的差异</text>
+  <text class="label" x="993.3" y="423" text-anchor="middle">约束空间组织方式</text>
+  <rect x="40" y="552" width="1120" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="600" y="591" text-anchor="middle">总损失 = 重建损失 + KL 约束；前者关注还原，后者关注潜在分布的规则性</text>
+</svg>

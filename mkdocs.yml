@@ -1,6 +1,5 @@
 site_name: 精通计算机视觉：从像素到生成式视觉
-site_description: 依据 360 个完整课程课时编写，共 6 个部分、35 章
-site_author: 计算机视觉课程字幕整理
+site_description: 系统讲解计算机视觉基础与主流方法，共 6 个部分、35 章
 site_url: https://zhaojiew10.github.io/cv-ebook/
 repo_url: https://github.com/zhaojiew10/cv-ebook
 edit_uri: edit/main/docs/

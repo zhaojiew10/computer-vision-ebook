@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">视觉处理的三个抽象层次</title>
+  <desc id="desc">视觉处理从低层到高层逐步提高抽象程度。低层处理寻找边缘、角点和斑块，中层处理把局部响应组织成轮廓、形状和部件，高层处理进一步识别对象、场景和活动。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #475569; }
+      .panel-title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 21px; }
+      .small { font-size: 18px; fill: #475569; }
+      .tiny { font-size: 16px; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+      .icon { fill: none; stroke: #334155; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="720" fill="#f8fafc"/>
+  <text class="title" x="700" y="48" text-anchor="middle">视觉处理的三个抽象层次</text>
+  <text class="subtitle" x="700" y="80" text-anchor="middle">抽象不是删除细节，而是逐步把局部数值组织成更稳定、更接近语义的表示</text>
+
+  <rect class="panel" x="40" y="115" width="400" height="520" rx="16"/>
+  <rect class="panel" x="500" y="115" width="400" height="520" rx="16"/>
+  <rect class="panel" x="960" y="115" width="400" height="520" rx="16"/>
+  <path class="flow" d="M450 370 H488"/>
+  <path class="flow" d="M910 370 H948"/>
+
+  <!-- 低层 -->
+  <text class="panel-title" x="240" y="157" text-anchor="middle">① 低层：局部响应</text>
+  <text class="small" x="240" y="187" text-anchor="middle">在像素邻域内寻找亮度或颜色变化</text>
+
+  <rect x="70" y="214" width="340" height="91" rx="10" fill="#eff6ff"/>
+  <path d="M100 282 L170 230" class="icon" stroke="#2563eb"/>
+  <path d="M100 291 L181 233" stroke="#93c5fd" stroke-width="3"/>
+  <text class="label" x="215" y="251">边缘</text>
+  <text class="tiny" x="215" y="278">亮度或颜色发生突变</text>
+
+  <rect x="70" y="324" width="340" height="91" rx="10" fill="#f0fdfa"/>
+  <path d="M103 391 V350 H153" class="icon" stroke="#0f766e"/>
+  <circle cx="103" cy="350" r="6" fill="#0f766e"/>
+  <text class="label" x="215" y="361">角点</text>
+  <text class="tiny" x="215" y="388">多个方向的边缘交汇</text>
+
+  <rect x="70" y="434" width="340" height="91" rx="10" fill="#fff7ed"/>
+  <ellipse cx="132" cy="479" rx="34" ry="24" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+  <text class="label" x="215" y="471">斑块</text>
+  <text class="tiny" x="215" y="498">颜色或纹理相似的局部区域</text>
+
+  <text class="label" x="240" y="575" text-anchor="middle">回答：局部哪里发生了变化？</text>
+  <text class="small" x="240" y="607" text-anchor="middle">仍接近像素，尚未理解完整对象</text>
+
+  <!-- 中层 -->
+  <text class="panel-title" x="700" y="157" text-anchor="middle">② 中层：结构组织</text>
+  <text class="small" x="700" y="187" text-anchor="middle">把分散的局部响应组合成视觉结构</text>
+
+  <rect x="535" y="214" width="330" height="230" rx="10" fill="#f5f3ff"/>
+  <path d="M590 343 L616 279 Q622 264 641 264 H738 Q758 264 767 280 L792 343" class="icon" stroke="#7c3aed"/>
+  <rect x="572" y="338" width="240" height="62" rx="16" fill="#ddd6fe" stroke="#7c3aed" stroke-width="4"/>
+  <path d="M641 273 H684 V323 H615 Z M696 273 H736 L765 323 H696 Z" fill="#dbeafe" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="625" cy="400" r="24" fill="#ffffff" stroke="#7c3aed" stroke-width="4"/>
+  <circle cx="759" cy="400" r="24" fill="#ffffff" stroke="#7c3aed" stroke-width="4"/>
+  <text class="tiny" x="700" y="434" text-anchor="middle">轮廓、形状及部件之间的空间关系</text>
+
+  <rect x="548" y="469" width="100" height="40" rx="20" fill="#ede9fe"/>
+  <rect x="650" y="469" width="100" height="40" rx="20" fill="#ede9fe"/>
+  <rect x="752" y="469" width="100" height="40" rx="20" fill="#ede9fe"/>
+  <text class="small" x="598" y="496" text-anchor="middle">车窗</text>
+  <text class="small" x="700" y="496" text-anchor="middle">车轮</text>
+  <text class="small" x="802" y="496" text-anchor="middle">车身</text>
+
+  <text class="label" x="700" y="575" text-anchor="middle">回答：局部模式组成什么结构？</text>
+  <text class="small" x="700" y="607" text-anchor="middle">从“有边缘”过渡到“有形状和部件”</text>
+
+  <!-- 高层 -->
+  <text class="panel-title" x="1160" y="157" text-anchor="middle">③ 高层：视觉语义</text>
+  <text class="small" x="1160" y="187" text-anchor="middle">把视觉结构映射为可理解的概念</text>
+
+  <rect x="995" y="214" width="330" height="230" rx="10" fill="#ecfeff"/>
+  <circle cx="1270" cy="247" r="21" fill="#fbbf24"/>
+  <path d="M1008 371 H1312 V430 H1008 Z" fill="#cbd5e1"/>
+  <path d="M1030 402 H1075 M1130 402 H1175 M1230 402 H1275" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1062 337 L1084 288 H1180 L1205 337" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="1045" y="332" width="178" height="52" rx="13" fill="#f87171" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="1088" cy="384" r="18" fill="#475569"/>
+  <circle cx="1180" cy="384" r="18" fill="#475569"/>
+  <rect x="1015" y="229" width="108" height="38" rx="19" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text class="small" x="1069" y="255" text-anchor="middle" fill="#0e7490">对象：汽车</text>
+  <text class="tiny" x="1160" y="432" text-anchor="middle">场景：道路　活动：行驶</text>
+
+  <rect x="1000" y="469" width="320" height="42" rx="8" fill="#f0fdfa"/>
+  <text class="small" x="1160" y="497" text-anchor="middle">输出类别、位置、掩码或场景描述</text>
+
+  <text class="label" x="1160" y="575" text-anchor="middle">回答：它是什么、正在发生什么？</text>
+  <text class="small" x="1160" y="607" text-anchor="middle">最接近人类所理解的视觉意义</text>
+
+  <!-- 总结 -->
+  <path d="M80 661 H1320" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="label" x="700" y="695" text-anchor="middle">局部模式 → 视觉结构 → 对象与场景语义：抽象层次越高，越接近“意义”</text>
+</svg>
