@@ -20,3 +20,14 @@
   color: var(--md-default-fg-color--lighter);
   font-size: 0.75rem;
 }
+
+/* 第 2 章 HSV 交互演示：居中，并加宽以完整显示 hsv(H, S%, V%) */
+.md-typeset .hsv-demo {
+  display: flex;
+  justify-content: center;
+  margin: 1.4rem 0;
+}
+
+.md-typeset .hsv-demo sl-color-picker {
+  --grid-width: min(26rem, calc(100vw - 3rem));
+}

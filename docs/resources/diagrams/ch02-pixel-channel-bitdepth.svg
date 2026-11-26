@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">像素、通道与位深</title>
+  <desc id="desc">左侧用两种采样密度表示同一个圆，说明像素决定空间采样；中间用红、绿、蓝三层矩阵表示通道；右侧用 1 位、2 位和 8 位灰度条表示位深决定每个值的级别数；底部给出数组内存 M 等于 H 乘 W 乘 C 乘 s。</desc>
+  <defs>
+    <linearGradient id="g8" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 18px; }
+      .small { font-size: 16px; fill: #475569; }
+      .code { font-family: Consolas,"Courier New",monospace; font-size: 18px; fill: #334155; }
+      .formula { font-size: 22px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">像素、通道与位深</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">三者分别决定采样多密、每个位置存几个值、每个值有多精细，并共同决定数组大小</text>
+  <rect x="40.0" y="115" width="333.3" height="420" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="433.3" y="115" width="333.3" height="420" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="826.7" y="115" width="333.3" height="420" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="206.7" y="155" text-anchor="middle" fill="#1d4ed8">像素：空间采样</text>
+  <text class="small" x="206.7" y="183" text-anchor="middle">H × W 决定画面被采样得多密</text>
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="66.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="106.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="126.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="146.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="166.0" y="205.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="66.0" y="225.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="225.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="106.0" y="225.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="126.0" y="225.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="146.0" y="225.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="166.0" y="225.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="66.0" y="245.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="245.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="106.0" y="245.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="126.0" y="245.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="146.0" y="245.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="166.0" y="245.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="66.0" y="265.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="265.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="106.0" y="265.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="126.0" y="265.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="146.0" y="265.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="166.0" y="265.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="66.0" y="285.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="285.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="106.0" y="285.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="126.0" y="285.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="146.0" y="285.0" width="20.0" height="20.0" fill="#1e3a8a"/>
+    <rect x="166.0" y="285.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="66.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="86.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="106.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="126.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="146.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+    <rect x="166.0" y="305.0" width="20.0" height="20.0" fill="#dbeafe"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="227.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="267.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="277.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="287.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="297.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="307.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="317.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="205.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="267.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="277.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="287.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="297.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="307.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="317.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="215.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="225.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="225.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="235.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="235.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="235.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="235.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="235.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="245.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="245.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="245.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="245.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="245.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="255.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="255.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="255.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="255.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="255.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="265.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="265.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="265.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="265.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="265.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="275.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="275.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="275.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="275.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="275.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="285.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="285.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="257.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="285.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="327.0" y="285.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="285.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="267.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="277.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="287.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="297.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="307.0" y="295.0" width="10.0" height="10.0" fill="#1e3a8a"/>
+    <rect x="317.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="295.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="267.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="277.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="287.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="297.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="307.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="317.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="305.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="227.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="237.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="247.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="257.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="267.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="277.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="287.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="297.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="307.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="317.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="327.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+    <rect x="337.0" y="315.0" width="10.0" height="10.0" fill="#dbeafe"/>
+  </g>
+  <text class="code" x="126" y="352" text-anchor="middle">6 × 6</text>
+  <text class="code" x="287" y="352" text-anchor="middle">12 × 12</text>
+  <text class="label" x="206.7" y="400" text-anchor="middle">同一个圆，采样越密轮廓越细</text>
+  <text class="label" x="206.7" y="440" text-anchor="middle">1920 × 1080 ≈ 207 万像素</text>
+  <text class="label" x="206.7" y="480" text-anchor="middle">像素越多，内存和计算越多</text>
+  <text class="panel-title" x="600.0" y="155" text-anchor="middle" fill="#0f766e">通道：组织颜色或特征</text>
+  <text class="small" x="600.0" y="183" text-anchor="middle">C 是数组的第三个维度</text>
+  <rect x="567" y="200" width="110" height="110" rx="6" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2.5"/>
+  <text class="panel-title" x="663" y="228" text-anchor="middle" fill="#3b82f6">B</text>
+  <rect x="545" y="222" width="110" height="110" rx="6" fill="#bbf7d0" stroke="#22c55e" stroke-width="2.5"/>
+  <text class="panel-title" x="641" y="250" text-anchor="middle" fill="#22c55e">G</text>
+  <rect x="523" y="244" width="110" height="110" rx="6" fill="#fecaca" stroke="#ef4444" stroke-width="2.5"/>
+  <text class="panel-title" x="619" y="272" text-anchor="middle" fill="#ef4444">R</text>
+  <text class="label" x="600.0" y="400" text-anchor="middle">灰度图：C = 1</text>
+  <text class="label" x="600.0" y="440" text-anchor="middle">RGB 图：C = 3，每像素 3 个值</text>
+  <text class="label" x="600.0" y="480" text-anchor="middle">通道不一定是颜色</text>
+  <text class="panel-title" x="993.3" y="155" text-anchor="middle" fill="#c2410c">位深：每个值的精细度</text>
+  <text class="small" x="993.3" y="183" text-anchor="middle">b 位可表示 2<tspan font-size="12" dy="-7">b</tspan><tspan dy="7"> 个级别</tspan></text>
+  <text class="small" x="863.3" y="215" text-anchor="start">1 位：2 级</text>
+  <rect x="863.3" y="225" width="130.0" height="34" fill="rgb(0,0,0)"/>
+  <rect x="993.3" y="225" width="130.0" height="34" fill="rgb(255,255,255)"/>
+  <rect x="863.3" y="225" width="260" height="34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="small" x="863.3" y="285" text-anchor="start">2 位：4 级</text>
+  <rect x="863.3" y="295" width="65.0" height="34" fill="rgb(0,0,0)"/>
+  <rect x="928.3" y="295" width="65.0" height="34" fill="rgb(85,85,85)"/>
+  <rect x="993.3" y="295" width="65.0" height="34" fill="rgb(170,170,170)"/>
+  <rect x="1058.3" y="295" width="65.0" height="34" fill="rgb(255,255,255)"/>
+  <rect x="863.3" y="295" width="260" height="34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="small" x="863.3" y="355" text-anchor="start">8 位：256 级</text>
+  <rect x="863.3" y="365" width="260" height="34" fill="url(#g8)"/>
+  <rect x="863.3" y="365" width="260" height="34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="label" x="993.3" y="440" text-anchor="middle">位深越高，渐变越平滑</text>
+  <text class="label" x="993.3" y="480" text-anchor="middle">不增加像素数量</text>
+  <rect x="40" y="560" width="1120" height="95" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="formula" x="600" y="597" text-anchor="middle">数组内存 M = <tspan fill="#1d4ed8">H × W</tspan> × <tspan fill="#0f766e">C</tspan> × <tspan fill="#c2410c">s</tspan><tspan class="small" font-weight="400">（s 为每个值占用的字节数）</tspan></text>
+  <text class="label" x="600" y="634" text-anchor="middle">例：1920 × 1080 的 8 位 RGB 图像约 6.2 MB；改用 16 位约翻倍，转为灰度约减少 2/3</text>
+</svg>
