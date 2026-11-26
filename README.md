@@ -4,7 +4,7 @@
 
 ## 阅读本书
 
-- [在线阅读](https://zhaojiew10.github.io/cv-ebook/)
+- [在线阅读](https://zhaojiew10.github.io/computer-vision-ebook/)
 
 ## 内容概览
 
