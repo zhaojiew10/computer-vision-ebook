@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">多卷积核并行与通道拼接</title>
+  <desc id="desc">同一输入并行经过三乘三和五乘五卷积，两支各产生十六个通道。两支空间高度和宽度一致后，在通道维拼接为三十二个通道，再进入输出六十四通道的后续卷积。通道拼接不是逐元素相加。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <pattern id="kernel3" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#ede9fe"/>
+      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#8b5cf6" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="kernel5" width="13" height="13" patternUnits="userSpaceOnUse">
+      <rect width="13" height="13" fill="#ffedd5"/>
+      <path d="M 13 0 L 0 0 0 13" fill="none" stroke="#ea580c" stroke-width="1.1"/>
+    </pattern>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .card-title { font-size: 21px; font-weight: 700; text-anchor: middle; }
+      .label { font-size: 17px; fill: #475569; }
+      .shape { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .note { font-size: 16px; fill: #475569; text-anchor: middle; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text class="title" x="36" y="50">多卷积核并行结构</text>
+  <text class="subtitle" x="36" y="83">3×3 与 5×5 两支分别提取特征，在通道维拼接后交给后续卷积</text>
+
+  <!-- 输入 -->
+  <rect class="card" x="30" y="215" width="180" height="190" rx="16"/>
+  <text class="card-title" x="120" y="251" fill="#1d4ed8">输入 X</text>
+  <rect x="74" y="288" width="86" height="62" rx="6" fill="#bfdbfe" stroke="#60a5fa"/>
+  <rect x="66" y="280" width="86" height="62" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+  <rect x="58" y="272" width="86" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="shape" x="120" y="378" fill="#1d4ed8">H×W×C_in</text>
+
+  <!-- 3×3 分支 -->
+  <rect class="card" x="280" y="155" width="290" height="170" rx="16"/>
+  <text class="card-title" x="425" y="188" fill="#7c3aed">分支 1：3×3 卷积</text>
+  <rect x="310" y="213" width="54" height="54" fill="url(#kernel3)" stroke="#7c3aed"/>
+  <text class="label" x="392" y="229">较小局部感受野</text>
+  <text class="label" x="392" y="256">输出 16 个通道</text>
+  <text class="shape" x="425" y="299" fill="#7c3aed">H′×W′×16</text>
+
+  <!-- 5×5 分支 -->
+  <rect class="card" x="280" y="385" width="290" height="170" rx="16"/>
+  <text class="card-title" x="425" y="418" fill="#c2410c">分支 2：5×5 卷积</text>
+  <rect x="305" y="443" width="65" height="65" fill="url(#kernel5)" stroke="#c2410c"/>
+  <text class="label" x="392" y="459">较大局部感受野</text>
+  <text class="label" x="392" y="486">输出 16 个通道</text>
+  <text class="shape" x="425" y="529" fill="#c2410c">H′×W′×16</text>
+
+  <!-- 通道拼接 -->
+  <rect class="card" x="680" y="245" width="200" height="220" rx="16"/>
+  <text class="card-title" x="780" y="280" fill="#0f766e">通道维拼接</text>
+  <rect x="746" y="309" width="72" height="66" rx="5" fill="#99f6e4" stroke="#0f766e"/>
+  <rect x="735" y="298" width="72" height="66" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+  <rect x="724" y="287" width="72" height="66" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="780" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">Concat</text>
+  <text class="shape" x="780" y="405" fill="#0f766e">H′×W′×32</text>
+  <text class="note" x="780" y="439">16 + 16 = 32</text>
+
+  <!-- 后续卷积 -->
+  <rect class="card" x="970" y="245" width="200" height="220" rx="16"/>
+  <text class="card-title" x="1070" y="280" fill="#1d4ed8">后续卷积</text>
+  <rect x="1020" y="302" width="100" height="70" rx="9" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="1070" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">输入 32 通道</text>
+  <text x="1070" y="355" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">输出 64 通道</text>
+  <text class="shape" x="1070" y="411" fill="#1d4ed8">H″×W″×64</text>
+  <text class="note" x="1070" y="441">通道数由卷积配置决定</text>
+
+  <!-- 分流与汇合 -->
+  <path class="flow" d="M 210 300 C 246 300 240 240 272 240"/>
+  <path class="flow" d="M 210 330 C 246 330 240 470 272 470"/>
+  <path class="flow" d="M 570 240 C 626 240 620 320 672 320"/>
+  <path class="flow" d="M 570 470 C 626 470 620 390 672 390"/>
+  <path class="flow" d="M 880 355 L 960 355"/>
+
+  <!-- 关键约束 -->
+  <rect x="30" y="590" width="1140" height="100" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="627" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">拼接不是逐元素相加：两支沿通道维叠放，因此 16 + 16 = 32 个通道</text>
+  <text x="600" y="662" text-anchor="middle" font-size="17" fill="#475569">前提：两支输出的 H′、W′ 必须一致；后续卷积的输入通道数必须设置为 32</text>
+</svg>

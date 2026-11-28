@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">sigmoid 导数连乘导致梯度消失</title>
+  <desc id="desc">左图为 sigmoid 导数曲线，在输入为零时取得最大值零点二五，在左右饱和区趋近零。右图展示只考虑激活导数时，经过一、二、四、八层后的缩放上界分别为零点二五、零点零六二五、零点零零三九零六二五和约零点零零零零一五。多个小于一的因子连乘使前层梯度趋近零。ReLU 正区间导数为一，不会因激活导数本身按层指数衰减。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .panel-title { font-size: 22px; font-weight: 700; text-anchor: middle; }
+      .panel-subtitle { font-size: 15px; fill: #64748b; text-anchor: middle; }
+      .label { font-size: 16px; fill: #475569; }
+      .note { font-size: 15px; fill: #475569; text-anchor: middle; }
+      .axis { stroke: #64748b; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <text class="title" x="36" y="50">梯度消失：导数连乘</text>
+  <text class="subtitle" x="36" y="83">sigmoid 导数最大仅为 0.25，且在饱和区趋近 0；网络越深，前层接收的梯度可能越小</text>
+
+  <rect class="panel" x="30" y="135" width="500" height="450" rx="16"/>
+  <rect class="panel" x="560" y="135" width="610" height="450" rx="16"/>
+
+  <!-- sigmoid 导数曲线 -->
+  <text class="panel-title" x="280" y="172" fill="#7c3aed">① sigmoid 导数：最大只有 0.25</text>
+  <text class="panel-subtitle" x="280" y="201">σ′(x) = σ(x)[1 − σ(x)]</text>
+  <line class="axis" x1="95" y1="470" x2="490" y2="470"/>
+  <line class="axis" x1="95" y1="470" x2="95" y2="235"/>
+  <line x1="95" y1="245" x2="490" y2="245" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <line x1="292" y1="245" x2="292" y2="470" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 6"/>
+  <text x="101" y="235" font-size="15" fill="#c2410c">0.25</text>
+  <text x="84" y="229" text-anchor="middle" font-size="16" fill="#475569">σ′(x)</text>
+  <text x="292" y="493" text-anchor="middle" font-size="15" fill="#475569">0</text>
+  <text x="493" y="493" text-anchor="end" font-size="16" fill="#475569">输入 x</text>
+  <path d="M 100 465 C 150 464 180 458 210 440 C 250 405 265 300 292 245 C 320 300 335 405 375 440 C 405 458 435 464 485 465" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="292" cy="245" r="6" fill="#c2410c"/>
+  <text x="310" y="275" font-size="16" font-weight="700" fill="#c2410c">峰值 0.25</text>
+  <text class="note" x="157" y="417">左饱和区</text>
+  <text class="note" x="157" y="440">导数 ≈ 0</text>
+  <text class="note" x="430" y="417">右饱和区</text>
+  <text class="note" x="430" y="440">导数 ≈ 0</text>
+  <text class="note" x="280" y="526">输入绝对值越大，sigmoid 越饱和</text>
+  <text class="note" x="280" y="554">即使取最大值，单层缩放也只有 0.25</text>
+
+  <!-- 多层连乘的理想化上界 -->
+  <text class="panel-title" x="865" y="172" fill="#c2410c">② 多层连乘：激活导数上界按指数缩小</text>
+  <text class="panel-subtitle" x="865" y="201">理想化演示：只考虑 sigmoid 导数，其他链式因子暂取 1</text>
+  <text x="865" y="237" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">n 层后的缩放上界：0.25ⁿ</text>
+
+  <text class="label" x="595" y="282">n = 1</text>
+  <rect x="680" y="261" width="300" height="28" rx="5" fill="#7c3aed"/>
+  <text class="label" x="1000" y="282">0.25</text>
+
+  <text class="label" x="595" y="337">n = 2</text>
+  <rect x="680" y="316" width="75" height="28" rx="5" fill="#8b5cf6"/>
+  <text class="label" x="1000" y="337">0.0625</text>
+
+  <text class="label" x="595" y="392">n = 4</text>
+  <rect x="680" y="371" width="6" height="28" rx="3" fill="#a78bfa"/>
+  <text class="label" x="1000" y="392">0.00390625</text>
+
+  <text class="label" x="595" y="447">n = 8</text>
+  <rect x="680" y="426" width="3" height="28" rx="1.5" fill="#c4b5fd"/>
+  <text class="label" x="1000" y="447">≈ 0.00001526</text>
+
+  <rect x="590" y="486" width="550" height="72" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="865" y="516" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">ReLU 正区间：导数 = 1，因此 1ⁿ = 1</text>
+  <text class="note" x="865" y="544">不会因 ReLU 正区间的激活导数本身而按层指数衰减</text>
+
+  <!-- 反向传播结论 -->
+  <rect x="30" y="610" width="1140" height="120" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="645" text-anchor="middle" font-size="21" fill="#475569">输出侧梯度 gₙ　→　× 0.25　→　× 0.25　→　…　→　前层梯度 g₀ 趋近 0</text>
+  <text x="600" y="680" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">多个小于 1 的因子连乘 → 前层梯度越来越小 → 参数更新变慢，这就是梯度消失</text>
+  <text x="600" y="712" text-anchor="middle" font-size="15" fill="#475569">注意：0.25ⁿ 只是理想化上界；实际梯度还包含权重等因子，并不会严格按 0.25ⁿ 变化</text>
+</svg>
