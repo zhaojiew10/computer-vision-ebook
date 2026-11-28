@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">膨胀卷积的采样间隔与有效覆盖范围</title>
+  <desc id="desc">三个七乘七输入网格分别展示膨胀率为一、二、三的三乘三卷积核。数字一到九表示相同的九个权重。膨胀率为一时连续采样，有效范围三乘三；为二时间隔采样，有效范围五乘五；为三时采样间隔更大，有效范围七乘七。权重数量始终为九。</desc>
+  <defs>
+    <pattern id="grid36" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#f8fafc"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+      <circle cx="18" cy="18" r="2.5" fill="#cbd5e1"/>
+    </pattern>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .panel-title { font-size: 23px; font-weight: 700; text-anchor: middle; }
+      .panel-subtitle { font-size: 16px; fill: #64748b; text-anchor: middle; }
+      .weight { font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+      .result { font-size: 20px; font-weight: 700; text-anchor: middle; }
+      .note { font-size: 16px; fill: #475569; text-anchor: middle; }
+      .sample { fill: #7c3aed; stroke: #6d28d9; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <text class="title" x="36" y="50">膨胀卷积：相同的 3×3 权重，不同的采样范围</text>
+  <text class="subtitle" x="36" y="83">紫色数字 1—9 表示同一组 9 个权重；灰色圆点表示跳过的输入位置；d 为膨胀率</text>
+
+  <rect class="panel" x="30" y="135" width="350" height="450" rx="16"/>
+  <rect class="panel" x="425" y="135" width="350" height="450" rx="16"/>
+  <rect class="panel" x="820" y="135" width="350" height="450" rx="16"/>
+
+  <!-- d = 1：连续采样，有效范围 3×3 -->
+  <text class="panel-title" x="205" y="174" fill="#7c3aed">① d = 1</text>
+  <text class="panel-subtitle" x="205" y="202">普通卷积：连续采样</text>
+  <rect x="79" y="230" width="252" height="252" fill="url(#grid36)" stroke="#94a3b8" stroke-width="1.5"/>
+  <g aria-label="膨胀率一的九个连续采样位置">
+    <rect class="sample" x="151" y="302" width="36" height="36"/><rect class="sample" x="187" y="302" width="36" height="36"/><rect class="sample" x="223" y="302" width="36" height="36"/>
+    <rect class="sample" x="151" y="338" width="36" height="36"/><rect class="sample" x="187" y="338" width="36" height="36"/><rect class="sample" x="223" y="338" width="36" height="36"/>
+    <rect class="sample" x="151" y="374" width="36" height="36"/><rect class="sample" x="187" y="374" width="36" height="36"/><rect class="sample" x="223" y="374" width="36" height="36"/>
+    <text class="weight" x="169" y="320">1</text><text class="weight" x="205" y="320">2</text><text class="weight" x="241" y="320">3</text>
+    <text class="weight" x="169" y="356">4</text><text class="weight" x="205" y="356">5</text><text class="weight" x="241" y="356">6</text>
+    <text class="weight" x="169" y="392">7</text><text class="weight" x="205" y="392">8</text><text class="weight" x="241" y="392">9</text>
+    <rect x="151" y="302" width="108" height="108" fill="none" stroke="#2563eb" stroke-width="3"/>
+  </g>
+  <text class="result" x="205" y="519" fill="#1d4ed8">有效覆盖：3×3</text>
+  <text class="note" x="205" y="551">权重仍为 9 个</text>
+
+  <!-- d = 2：间隔一个位置，有效范围 5×5 -->
+  <text class="panel-title" x="600" y="174" fill="#7c3aed">② d = 2</text>
+  <text class="panel-subtitle" x="600" y="202">权重之间间隔 1 个输入位置</text>
+  <rect x="474" y="230" width="252" height="252" fill="url(#grid36)" stroke="#94a3b8" stroke-width="1.5"/>
+  <g aria-label="膨胀率二的九个间隔采样位置">
+    <rect class="sample" x="510" y="266" width="36" height="36"/><rect class="sample" x="582" y="266" width="36" height="36"/><rect class="sample" x="654" y="266" width="36" height="36"/>
+    <rect class="sample" x="510" y="338" width="36" height="36"/><rect class="sample" x="582" y="338" width="36" height="36"/><rect class="sample" x="654" y="338" width="36" height="36"/>
+    <rect class="sample" x="510" y="410" width="36" height="36"/><rect class="sample" x="582" y="410" width="36" height="36"/><rect class="sample" x="654" y="410" width="36" height="36"/>
+    <text class="weight" x="528" y="284">1</text><text class="weight" x="600" y="284">2</text><text class="weight" x="672" y="284">3</text>
+    <text class="weight" x="528" y="356">4</text><text class="weight" x="600" y="356">5</text><text class="weight" x="672" y="356">6</text>
+    <text class="weight" x="528" y="428">7</text><text class="weight" x="600" y="428">8</text><text class="weight" x="672" y="428">9</text>
+    <rect x="510" y="266" width="180" height="180" fill="none" stroke="#2563eb" stroke-width="3"/>
+  </g>
+  <text class="result" x="600" y="519" fill="#1d4ed8">有效覆盖：5×5</text>
+  <text class="note" x="600" y="551">权重仍为 9 个</text>
+
+  <!-- d = 3：间隔两个位置，有效范围 7×7 -->
+  <text class="panel-title" x="995" y="174" fill="#7c3aed">③ d = 3</text>
+  <text class="panel-subtitle" x="995" y="202">权重之间间隔 2 个输入位置</text>
+  <rect x="869" y="230" width="252" height="252" fill="url(#grid36)" stroke="#94a3b8" stroke-width="1.5"/>
+  <g aria-label="膨胀率三的九个分散采样位置">
+    <rect class="sample" x="869" y="230" width="36" height="36"/><rect class="sample" x="977" y="230" width="36" height="36"/><rect class="sample" x="1085" y="230" width="36" height="36"/>
+    <rect class="sample" x="869" y="338" width="36" height="36"/><rect class="sample" x="977" y="338" width="36" height="36"/><rect class="sample" x="1085" y="338" width="36" height="36"/>
+    <rect class="sample" x="869" y="446" width="36" height="36"/><rect class="sample" x="977" y="446" width="36" height="36"/><rect class="sample" x="1085" y="446" width="36" height="36"/>
+    <text class="weight" x="887" y="248">1</text><text class="weight" x="995" y="248">2</text><text class="weight" x="1103" y="248">3</text>
+    <text class="weight" x="887" y="356">4</text><text class="weight" x="995" y="356">5</text><text class="weight" x="1103" y="356">6</text>
+    <text class="weight" x="887" y="464">7</text><text class="weight" x="995" y="464">8</text><text class="weight" x="1103" y="464">9</text>
+    <rect x="869" y="230" width="252" height="252" fill="none" stroke="#2563eb" stroke-width="3"/>
+  </g>
+  <text class="result" x="995" y="519" fill="#1d4ed8">有效覆盖：7×7</text>
+  <text class="note" x="995" y="551">权重仍为 9 个</text>
+
+  <!-- 公式与结论 -->
+  <rect x="30" y="610" width="1140" height="120" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="648" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">有效卷积核大小：F_effective = F + (F − 1)(d − 1)</text>
+  <text x="600" y="683" text-anchor="middle" font-size="19" fill="#475569">F = 3 时：d = 1 → 3　　d = 2 → 5　　d = 3 → 7</text>
+  <text x="600" y="714" text-anchor="middle" font-size="16" fill="#475569">增大 d 可以扩大感受野而不增加权重数量；间隔位置只是不采样，并不是新增参数</text>
+</svg>

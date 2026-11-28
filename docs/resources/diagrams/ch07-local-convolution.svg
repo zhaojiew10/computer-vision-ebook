@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">一次局部卷积计算与完整输出矩阵</title>
+  <desc id="desc">完整输入为五乘五矩阵，蓝框标出左上角的三乘三窗口。窗口与三乘三卷积核对应位置相乘，九项之和为负三，加偏置零点五得到负二点五，写入三乘三输出矩阵的左上角。无填充、步幅为一时，五减三加一等于三，因此完整输出为三乘三矩阵。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .panel-title { font-size: 21px; font-weight: 700; text-anchor: middle; }
+      .panel-subtitle { font-size: 16px; fill: #64748b; text-anchor: middle; }
+      .number { font-size: 21px; text-anchor: middle; dominant-baseline: middle; }
+      .output-number { font-size: 19px; text-anchor: middle; dominant-baseline: middle; }
+      .grid { stroke: #cbd5e1; stroke-width: 1.4; }
+      .note { font-size: 16px; fill: #475569; text-anchor: middle; }
+      .operator { font-size: 32px; font-weight: 700; fill: #64748b; text-anchor: middle; dominant-baseline: middle; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <text class="title" x="36" y="50">一次局部卷积：从完整输入到输出矩阵位置</text>
+  <text class="subtitle" x="36" y="83">示例采用无填充、步幅 1；蓝框只计算当前位置，同一卷积核滑动后填满整个输出</text>
+
+  <rect class="panel" x="30" y="118" width="330" height="420" rx="16"/>
+  <rect class="panel" x="390" y="118" width="200" height="420" rx="16"/>
+  <rect class="panel" x="640" y="118" width="230" height="420" rx="16"/>
+  <rect class="panel" x="920" y="118" width="250" height="420" rx="16"/>
+
+  <!-- 完整 5×5 输入，蓝框为当前 3×3 窗口 -->
+  <text class="panel-title" x="195" y="157" fill="#1d4ed8">① 完整输入 X：5×5</text>
+  <text class="panel-subtitle" x="195" y="190">蓝框为当前 3×3 局部窗口</text>
+  <g aria-label="五乘五完整输入矩阵">
+    <!-- 第一行 -->
+    <rect class="grid" x="65" y="216" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="115" y="216" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="165" y="216" width="50" height="50" fill="#dbeafe"/><rect class="grid" x="215" y="216" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="265" y="216" width="50" height="50" fill="#f8fafc"/>
+    <!-- 第二行 -->
+    <rect class="grid" x="65" y="266" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="115" y="266" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="165" y="266" width="50" height="50" fill="#dbeafe"/><rect class="grid" x="215" y="266" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="265" y="266" width="50" height="50" fill="#f8fafc"/>
+    <!-- 第三行 -->
+    <rect class="grid" x="65" y="316" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="115" y="316" width="50" height="50" fill="#eff6ff"/><rect class="grid" x="165" y="316" width="50" height="50" fill="#dbeafe"/><rect class="grid" x="215" y="316" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="265" y="316" width="50" height="50" fill="#f8fafc"/>
+    <!-- 第四、五行 -->
+    <rect class="grid" x="65" y="366" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="115" y="366" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="165" y="366" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="215" y="366" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="265" y="366" width="50" height="50" fill="#f8fafc"/>
+    <rect class="grid" x="65" y="416" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="115" y="416" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="165" y="416" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="215" y="416" width="50" height="50" fill="#f8fafc"/><rect class="grid" x="265" y="416" width="50" height="50" fill="#f8fafc"/>
+    <text class="number" x="90" y="241">0</text><text class="number" x="140" y="241">0</text><text class="number" x="190" y="241">1</text><text class="number" x="240" y="241">1</text><text class="number" x="290" y="241">1</text>
+    <text class="number" x="90" y="291">0</text><text class="number" x="140" y="291">0</text><text class="number" x="190" y="291">1</text><text class="number" x="240" y="291">1</text><text class="number" x="290" y="291">1</text>
+    <text class="number" x="90" y="341">0</text><text class="number" x="140" y="341">1</text><text class="number" x="190" y="341">1</text><text class="number" x="240" y="341">1</text><text class="number" x="290" y="341">0</text>
+    <text class="number" x="90" y="391">0</text><text class="number" x="140" y="391">1</text><text class="number" x="190" y="391">1</text><text class="number" x="240" y="391">0</text><text class="number" x="290" y="391">0</text>
+    <text class="number" x="90" y="441">0</text><text class="number" x="140" y="441">0</text><text class="number" x="190" y="441">0</text><text class="number" x="240" y="441">0</text><text class="number" x="290" y="441">0</text>
+    <rect x="65" y="216" width="150" height="150" rx="3" fill="none" stroke="#2563eb" stroke-width="4"/>
+  </g>
+  <text class="note" x="195" y="496">当前窗口对应输出位置 (0, 0)</text>
+  <text class="note" x="195" y="522">随后窗口向右、向下滑动</text>
+
+  <!-- 3×3 卷积核 -->
+  <text class="panel-title" x="490" y="157" fill="#7c3aed">② 卷积核 K</text>
+  <text class="panel-subtitle" x="490" y="190">与蓝框逐项对齐</text>
+  <g aria-label="三乘三卷积核">
+    <rect class="grid" x="409" y="260" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="463" y="260" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="517" y="260" width="54" height="54" fill="#ede9fe"/>
+    <rect class="grid" x="409" y="314" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="463" y="314" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="517" y="314" width="54" height="54" fill="#ede9fe"/>
+    <rect class="grid" x="409" y="368" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="463" y="368" width="54" height="54" fill="#f5f3ff"/><rect class="grid" x="517" y="368" width="54" height="54" fill="#ede9fe"/>
+    <text class="number" x="436" y="287">1</text><text class="number" x="490" y="287">0</text><text class="number" x="544" y="287">−1</text>
+    <text class="number" x="436" y="341">1</text><text class="number" x="490" y="341">0</text><text class="number" x="544" y="341">−1</text>
+    <text class="number" x="436" y="395">1</text><text class="number" x="490" y="395">0</text><text class="number" x="544" y="395">−1</text>
+  </g>
+  <text class="note" x="490" y="461">每个输出通道一个偏置</text>
+  <text x="490" y="493" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">本例 b = 0.5</text>
+  <text class="note" x="490" y="521">滑动时复用同一组权重</text>
+
+  <!-- 当前窗口的 3×3 乘积 -->
+  <text class="panel-title" x="755" y="157" fill="#c2410c">③ 当前窗口乘积</text>
+  <text class="panel-subtitle" x="755" y="190">蓝框 ⊙ K</text>
+  <g aria-label="当前蓝框与卷积核对应位置相乘的结果">
+    <rect class="grid" x="674" y="260" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="728" y="260" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="782" y="260" width="54" height="54" fill="#ffedd5"/>
+    <rect class="grid" x="674" y="314" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="728" y="314" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="782" y="314" width="54" height="54" fill="#ffedd5"/>
+    <rect class="grid" x="674" y="368" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="728" y="368" width="54" height="54" fill="#fff7ed"/><rect class="grid" x="782" y="368" width="54" height="54" fill="#ffedd5"/>
+    <text class="number" x="701" y="287">0</text><text class="number" x="755" y="287">0</text><text class="number" x="809" y="287" fill="#c2410c">−1</text>
+    <text class="number" x="701" y="341">0</text><text class="number" x="755" y="341">0</text><text class="number" x="809" y="341" fill="#c2410c">−1</text>
+    <text class="number" x="701" y="395">0</text><text class="number" x="755" y="395">0</text><text class="number" x="809" y="395" fill="#c2410c">−1</text>
+  </g>
+  <text class="note" x="755" y="461">九个乘积全部相加</text>
+  <text x="755" y="493" text-anchor="middle" font-size="22" font-weight="700" fill="#c2410c">Σ = −3</text>
+  <text class="note" x="755" y="521">再加偏置 0.5</text>
+
+  <!-- 完整 3×3 输出矩阵 -->
+  <text class="panel-title" x="1045" y="157" fill="#0f766e">④ 完整输出 Y：3×3</text>
+  <text class="panel-subtitle" x="1045" y="190">当前结果写入左上角 y₀,₀</text>
+  <g aria-label="三乘三完整输出矩阵，负二点五位于左上角">
+    <rect class="grid" x="955" y="250" width="60" height="60" fill="#ccfbf1"/><rect class="grid" x="1015" y="250" width="60" height="60" fill="#f0fdfa"/><rect class="grid" x="1075" y="250" width="60" height="60" fill="#f0fdfa"/>
+    <rect class="grid" x="955" y="310" width="60" height="60" fill="#f0fdfa"/><rect class="grid" x="1015" y="310" width="60" height="60" fill="#f0fdfa"/><rect class="grid" x="1075" y="310" width="60" height="60" fill="#f0fdfa"/>
+    <rect class="grid" x="955" y="370" width="60" height="60" fill="#f0fdfa"/><rect class="grid" x="1015" y="370" width="60" height="60" fill="#f0fdfa"/><rect class="grid" x="1075" y="370" width="60" height="60" fill="#f0fdfa"/>
+    <text class="output-number" x="985" y="280" font-weight="700" fill="#0f766e">−2.5</text><text class="output-number" x="1045" y="280">−1.5</text><text class="output-number" x="1105" y="280">1.5</text>
+    <text class="output-number" x="985" y="340">−2.5</text><text class="output-number" x="1045" y="340">0.5</text><text class="output-number" x="1105" y="340">2.5</text>
+    <text class="output-number" x="985" y="400">−1.5</text><text class="output-number" x="1045" y="400">1.5</text><text class="output-number" x="1105" y="400">2.5</text>
+    <rect x="955" y="250" width="60" height="60" rx="3" fill="none" stroke="#0f766e" stroke-width="4"/>
+  </g>
+  <text x="1045" y="462" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">y₀,₀ = −3 + 0.5 = −2.5</text>
+  <text class="note" x="1045" y="493">每个窗口产生一个输出值</text>
+  <text class="note" x="1045" y="521">5 − 3 + 1 = 3</text>
+
+  <!-- 阶段之间的运算符 -->
+  <text class="operator" x="375" y="330">⊙</text>
+  <text class="operator" x="615" y="330">=</text>
+  <path d="M 879 330 L 909 330" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- 当前位置的完整算式与输出尺寸 -->
+  <rect x="30" y="562" width="1140" height="158" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="600" text-anchor="middle" font-size="20" fill="#475569">当前蓝框：0 + 0 − 1 + 0 + 0 − 1 + 0 + 0 − 1 = −3</text>
+  <text x="600" y="640" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">y₀,₀ = −3 + b = −3 + 0.5 = −2.5　→　写入完整输出矩阵的左上角</text>
+  <text x="600" y="684" text-anchor="middle" font-size="18" fill="#475569">完整输出尺寸：(5 − 3 + 1) × (5 − 3 + 1) = 3 × 3；其余 8 个数值由同一卷积核滑动计算得到</text>
+</svg>
