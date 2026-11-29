@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">EfficientNet 复合缩放</title>
+  <desc id="desc">五个网络示意对比：基线网络；只增加宽度；只增加深度；只增加输入分辨率；复合缩放同时按固定比例增加深度、宽度和分辨率。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #475569; }
+      .label { font-size: 19px; font-weight: 700; text-anchor: middle; }
+      .note { font-size: 15px; fill: #475569; text-anchor: middle; }
+      .layer { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+      .wide { fill: #ffedd5; stroke: #c2410c; stroke-width: 1.5; }
+      .deep { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.5; }
+      .comp { fill: #ccfbf1; stroke: #0f766e; stroke-width: 1.5; }
+      .img { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#f8fafc"/>
+  <text class="title" x="36" y="48">EfficientNet 复合缩放</text>
+  <text class="subtitle" x="36" y="80">单一维度扩模与按固定比例同时扩展深度 d、宽度 w、分辨率 r 的对比</text>
+
+  <!-- 基线 -->
+  <rect class="img" x="85" y="400" width="70" height="40"/>
+  <rect class="layer" x="80" y="345" width="80" height="26" rx="4"/>
+  <rect class="layer" x="80" y="305" width="80" height="26" rx="4"/>
+  <rect class="layer" x="80" y="265" width="80" height="26" rx="4"/>
+  <text class="label" x="120" y="485">基线</text>
+  <text class="note" x="120" y="512">B0</text>
+
+  <!-- 宽度 -->
+  <rect class="img" x="315" y="400" width="70" height="40"/>
+  <rect class="wide" x="285" y="345" width="130" height="26" rx="4"/>
+  <rect class="wide" x="285" y="305" width="130" height="26" rx="4"/>
+  <rect class="wide" x="285" y="265" width="130" height="26" rx="4"/>
+  <text class="label" x="350" y="485" fill="#c2410c">只加宽度</text>
+  <text class="note" x="350" y="512">更多通道</text>
+
+  <!-- 深度 -->
+  <rect class="img" x="545" y="400" width="70" height="40"/>
+  <rect class="deep" x="540" y="345" width="80" height="22" rx="4"/>
+  <rect class="deep" x="540" y="313" width="80" height="22" rx="4"/>
+  <rect class="deep" x="540" y="281" width="80" height="22" rx="4"/>
+  <rect class="deep" x="540" y="249" width="80" height="22" rx="4"/>
+  <rect class="deep" x="540" y="217" width="80" height="22" rx="4"/>
+  <rect class="deep" x="540" y="185" width="80" height="22" rx="4"/>
+  <text class="label" x="580" y="485" fill="#7c3aed">只加深度</text>
+  <text class="note" x="580" y="512">更多层</text>
+
+  <!-- 分辨率 -->
+  <rect class="img" x="760" y="385" width="100" height="58" fill="#e2e8f0"/>
+  <rect class="layer" x="770" y="335" width="80" height="26" rx="4"/>
+  <rect class="layer" x="770" y="295" width="80" height="26" rx="4"/>
+  <rect class="layer" x="770" y="255" width="80" height="26" rx="4"/>
+  <text class="label" x="810" y="485" fill="#475569">只加分辨率</text>
+  <text class="note" x="810" y="512">更大输入图像</text>
+
+  <!-- 复合 -->
+  <rect class="img" x="1000" y="385" width="100" height="58" fill="#e2e8f0"/>
+  <rect class="comp" x="990" y="340" width="120" height="22" rx="4"/>
+  <rect class="comp" x="990" y="308" width="120" height="22" rx="4"/>
+  <rect class="comp" x="990" y="276" width="120" height="22" rx="4"/>
+  <rect class="comp" x="990" y="244" width="120" height="22" rx="4"/>
+  <rect class="comp" x="990" y="212" width="120" height="22" rx="4"/>
+  <text class="label" x="1050" y="485" fill="#0f766e">复合缩放</text>
+  <text class="note" x="1050" y="512">d、w、r 同时按比例增加</text>
+
+  <rect x="660" y="110" width="510" height="56" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="915" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">d = 1.2<tspan dy="-9" font-size="14">φ</tspan><tspan dy="9">　w = 1.1</tspan><tspan dy="-9" font-size="14">φ</tspan><tspan dy="9">　r = 1.15</tspan><tspan dy="-9" font-size="14">φ</tspan></text>
+  <!-- 图例 -->
+  <rect class="layer" x="36" y="124" width="40" height="16" rx="3"/>
+  <text x="86" y="138" font-size="15" fill="#475569">网络层</text>
+  <rect class="img" x="170" y="120" width="32" height="22"/>
+  <text x="212" y="138" font-size="15" fill="#475569">输入图像</text>
+</svg>
