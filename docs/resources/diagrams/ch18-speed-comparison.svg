@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" role="img" aria-labelledby="title desc">
+  <title id="title">Faster R-CNN 与早期 YOLO 的速度对比</title>
+  <desc id="desc">Faster R-CNN 处理一帧约 200 毫秒、每秒约 5 帧；早期 YOLO 处理一帧约 22 毫秒、每秒约 45 帧；常见视频每 33 毫秒到来一帧</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 21px; font-weight: 700; fill: #334155; }
+      .name { font-size: 18px; font-weight: 700; }
+      .label { font-size: 16px; }
+      .small { font-size: 14px; fill: #475569; }
+      .in-bar { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .count { font-size: 18px; font-weight: 700; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1240" height="700" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">两阶段与单阶段的速度差异</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">本章示例：Faster R-CNN 约 5 FPS、200 ms/帧；早期 YOLO 约 45 FPS、22 ms/帧</text>
+
+  <!-- 面板一：处理一帧需要多久（0–200 ms，4.5 px/ms） -->
+  <rect x="30" y="105" width="1180" height="250" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="50" y="140">处理一帧需要多久</text>
+
+  <text class="name" x="50" y="185" fill="#c2410c">Faster R-CNN</text>
+  <text class="small" x="50" y="207">两阶段</text>
+  <rect x="250" y="165" width="900" height="42" rx="6" fill="#c2410c"/>
+  <text class="in-bar" x="700" y="192" text-anchor="middle">约 200 ms：先生成候选，再逐个候选分类与精修（t₁ + t₂）</text>
+
+  <text class="name" x="50" y="250" fill="#2563eb">早期 YOLO</text>
+  <text class="small" x="50" y="272">单阶段</text>
+  <rect x="250" y="230" width="97" height="42" rx="6" fill="#2563eb"/>
+  <text class="in-bar" x="298.5" y="257" text-anchor="middle">22 ms</text>
+  <g fill="#bfdbfe">
+    <rect x="349" y="230" width="97" height="42" rx="6"/>
+    <rect x="448" y="230" width="97" height="42" rx="6"/>
+    <rect x="547" y="230" width="97" height="42" rx="6"/>
+    <rect x="646" y="230" width="97" height="42" rx="6"/>
+    <rect x="745" y="230" width="97" height="42" rx="6"/>
+    <rect x="844" y="230" width="97" height="42" rx="6"/>
+    <rect x="943" y="230" width="97" height="42" rx="6"/>
+    <rect x="1042" y="230" width="97" height="42" rx="6"/>
+  </g>
+  <g class="label" fill="#1d4ed8" text-anchor="middle">
+    <text x="397.5" y="257" fill="#1d4ed8">第 2 帧</text>
+    <text x="496.5" y="257" fill="#1d4ed8">第 3 帧</text>
+    <text x="595.5" y="257" fill="#1d4ed8">第 4 帧</text>
+    <text x="694.5" y="257" fill="#1d4ed8">第 5 帧</text>
+    <text x="793.5" y="257" fill="#1d4ed8">第 6 帧</text>
+    <text x="892.5" y="257" fill="#1d4ed8">第 7 帧</text>
+    <text x="991.5" y="257" fill="#1d4ed8">第 8 帧</text>
+    <text x="1090.5" y="257" fill="#1d4ed8">第 9 帧</text>
+  </g>
+
+  <line class="axis" x1="250" y1="290" x2="1150" y2="290"/>
+  <g class="axis">
+    <line x1="250" y1="290" x2="250" y2="298"/>
+    <line x1="475" y1="290" x2="475" y2="298"/>
+    <line x1="700" y1="290" x2="700" y2="298"/>
+    <line x1="925" y1="290" x2="925" y2="298"/>
+    <line x1="1150" y1="290" x2="1150" y2="298"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="250" y="316">0</text>
+    <text x="475" y="316">50</text>
+    <text x="700" y="316">100</text>
+    <text x="925" y="316">150</text>
+    <text x="1150" y="316">200 ms</text>
+  </g>
+  <text class="small" x="250" y="342">深色块是一帧的耗时；浅色块表示在 Faster R-CNN 处理完一帧的时间里，YOLO 可以接着处理第 2～9 帧</text>
+
+  <!-- 面板二：一秒内能处理多少帧（0–1000 ms，0.9 px/ms） -->
+  <rect x="30" y="375" width="1180" height="205" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="50" y="410">一秒内能处理多少帧</text>
+
+  <text class="name" x="50" y="445" fill="#64748b">视频输入</text>
+  <text class="small" x="140" y="445">30 FPS</text>
+  <g fill="#cbd5e1">
+    <rect x="250" y="430" width="26" height="18" rx="2"/><rect x="280" y="430" width="26" height="18" rx="2"/><rect x="310" y="430" width="26" height="18" rx="2"/><rect x="340" y="430" width="26" height="18" rx="2"/><rect x="370" y="430" width="26" height="18" rx="2"/><rect x="400" y="430" width="26" height="18" rx="2"/><rect x="430" y="430" width="26" height="18" rx="2"/><rect x="460" y="430" width="26" height="18" rx="2"/><rect x="490" y="430" width="26" height="18" rx="2"/><rect x="520" y="430" width="26" height="18" rx="2"/>
+    <rect x="550" y="430" width="26" height="18" rx="2"/><rect x="580" y="430" width="26" height="18" rx="2"/><rect x="610" y="430" width="26" height="18" rx="2"/><rect x="640" y="430" width="26" height="18" rx="2"/><rect x="670" y="430" width="26" height="18" rx="2"/><rect x="700" y="430" width="26" height="18" rx="2"/><rect x="730" y="430" width="26" height="18" rx="2"/><rect x="760" y="430" width="26" height="18" rx="2"/><rect x="790" y="430" width="26" height="18" rx="2"/><rect x="820" y="430" width="26" height="18" rx="2"/>
+    <rect x="850" y="430" width="26" height="18" rx="2"/><rect x="880" y="430" width="26" height="18" rx="2"/><rect x="910" y="430" width="26" height="18" rx="2"/><rect x="940" y="430" width="26" height="18" rx="2"/><rect x="970" y="430" width="26" height="18" rx="2"/><rect x="1000" y="430" width="26" height="18" rx="2"/><rect x="1030" y="430" width="26" height="18" rx="2"/><rect x="1060" y="430" width="26" height="18" rx="2"/><rect x="1090" y="430" width="26" height="18" rx="2"/><rect x="1120" y="430" width="26" height="18" rx="2"/>
+  </g>
+  <text class="count" x="1160" y="445" fill="#64748b">30 帧</text>
+
+  <text class="name" x="50" y="485" fill="#c2410c">Faster R-CNN</text>
+  <g fill="#c2410c">
+    <rect x="250" y="468" width="176" height="22" rx="3"/>
+    <rect x="430" y="468" width="176" height="22" rx="3"/>
+    <rect x="610" y="468" width="176" height="22" rx="3"/>
+    <rect x="790" y="468" width="176" height="22" rx="3"/>
+    <rect x="970" y="468" width="176" height="22" rx="3"/>
+  </g>
+  <text class="count" x="1160" y="485" fill="#c2410c">5 帧</text>
+
+  <text class="name" x="50" y="525" fill="#2563eb">早期 YOLO</text>
+  <g id="yolo-ticks" fill="#2563eb">
+    <rect x="250" y="508" width="17" height="22" rx="2"/><rect x="270" y="508" width="17" height="22" rx="2"/><rect x="290" y="508" width="17" height="22" rx="2"/><rect x="310" y="508" width="17" height="22" rx="2"/><rect x="330" y="508" width="17" height="22" rx="2"/><rect x="350" y="508" width="17" height="22" rx="2"/><rect x="370" y="508" width="17" height="22" rx="2"/><rect x="390" y="508" width="17" height="22" rx="2"/><rect x="410" y="508" width="17" height="22" rx="2"/>
+    <rect x="430" y="508" width="17" height="22" rx="2"/><rect x="450" y="508" width="17" height="22" rx="2"/><rect x="470" y="508" width="17" height="22" rx="2"/><rect x="490" y="508" width="17" height="22" rx="2"/><rect x="510" y="508" width="17" height="22" rx="2"/><rect x="530" y="508" width="17" height="22" rx="2"/><rect x="550" y="508" width="17" height="22" rx="2"/><rect x="570" y="508" width="17" height="22" rx="2"/><rect x="590" y="508" width="17" height="22" rx="2"/>
+    <rect x="610" y="508" width="17" height="22" rx="2"/><rect x="630" y="508" width="17" height="22" rx="2"/><rect x="650" y="508" width="17" height="22" rx="2"/><rect x="670" y="508" width="17" height="22" rx="2"/><rect x="690" y="508" width="17" height="22" rx="2"/><rect x="710" y="508" width="17" height="22" rx="2"/><rect x="730" y="508" width="17" height="22" rx="2"/><rect x="750" y="508" width="17" height="22" rx="2"/><rect x="770" y="508" width="17" height="22" rx="2"/>
+    <rect x="790" y="508" width="17" height="22" rx="2"/><rect x="810" y="508" width="17" height="22" rx="2"/><rect x="830" y="508" width="17" height="22" rx="2"/><rect x="850" y="508" width="17" height="22" rx="2"/><rect x="870" y="508" width="17" height="22" rx="2"/><rect x="890" y="508" width="17" height="22" rx="2"/><rect x="910" y="508" width="17" height="22" rx="2"/><rect x="930" y="508" width="17" height="22" rx="2"/><rect x="950" y="508" width="17" height="22" rx="2"/>
+    <rect x="970" y="508" width="17" height="22" rx="2"/><rect x="990" y="508" width="17" height="22" rx="2"/><rect x="1010" y="508" width="17" height="22" rx="2"/><rect x="1030" y="508" width="17" height="22" rx="2"/><rect x="1050" y="508" width="17" height="22" rx="2"/><rect x="1070" y="508" width="17" height="22" rx="2"/><rect x="1090" y="508" width="17" height="22" rx="2"/><rect x="1110" y="508" width="17" height="22" rx="2"/><rect x="1130" y="508" width="17" height="22" rx="2"/>
+  </g>
+  <text class="count" x="1160" y="525" fill="#2563eb">45 帧</text>
+
+  <line class="axis" x1="250" y1="544" x2="1150" y2="544"/>
+  <g class="axis">
+    <line x1="250" y1="544" x2="250" y2="551"/>
+    <line x1="475" y1="544" x2="475" y2="551"/>
+    <line x1="700" y1="544" x2="700" y2="551"/>
+    <line x1="925" y1="544" x2="925" y2="551"/>
+    <line x1="1150" y1="544" x2="1150" y2="551"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="250" y="568">0</text>
+    <text x="475" y="568">250</text>
+    <text x="700" y="568">500</text>
+    <text x="925" y="568">750</text>
+    <text x="1150" y="568">1000 ms</text>
+  </g>
+
+  <rect x="30" y="598" width="1180" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="620" y="632" text-anchor="middle">常见视频每 33 ms 送来一帧：YOLO 每帧 22 ms，能跟上输入；Faster R-CNN 每帧 200 ms，大约每 6 帧只能处理 1 帧</text>
+  <text class="small" x="620" y="662" text-anchor="middle">数字为本章所列典型示例，用于说明结构带来的速度差异，不代表所有版本或硬件上的固定性能</text>
+</svg>

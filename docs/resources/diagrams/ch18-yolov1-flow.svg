@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 775" role="img" aria-labelledby="title desc">
+  <title id="title">YOLOv1 从原图到检测框的流程</title>
+  <desc id="desc">原图先缩放为 448×448，整幅送入网络；24 个卷积层得到 7×7×1024 特征图，展平后经 2 个全连接层输出 1470 个数，重排为 7×7×30 张量；每个位置对应原图一块区域，30 个数为 2 个框各 5 个数加 20 个共享类别概率；后处理计算类别得分、过滤、还原坐标并执行 NMS</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-blue-small" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-small" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#6d28d9"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 20px; font-weight: 700; }
+      .label { font-size: 16px; }
+      .small { font-size: 14px; fill: #475569; }
+      .shape { font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+      .cell { font-size: 14px; font-weight: 700; }
+      .step { font-size: 14px; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+      .arrow-v { fill: none; stroke: #2563eb; stroke-width: 1.5; marker-end: url(#arrow-blue-small); }
+      .grid { stroke: #475569; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
+    </style>
+    <g id="scene">
+      <rect width="196" height="196" fill="#e0f2fe"/>
+      <rect y="140" width="196" height="56" fill="#dcfce7"/>
+      <g fill="#94a3b8">
+        <ellipse cx="99" cy="130" rx="30" ry="17"/>
+        <circle cx="67" cy="109" r="15"/>
+        <ellipse cx="57" cy="107" rx="6" ry="12" fill="#64748b"/>
+        <rect x="76" y="139" width="6" height="14" rx="2"/>
+        <rect x="114" y="139" width="6" height="14" rx="2"/>
+      </g>
+      <path d="M128 123 Q 138 111 134 101" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="63" cy="106" r="2.5" fill="#0f172a"/>
+    </g>
+  </defs>
+  <rect width="1240" height="775" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">YOLOv1：从原图到检测框</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">原图先缩放为 448×448，整幅送入网络一次前向，得到 7×7×30 张量；“网格”指输出的 7×7 个位置</text>
+
+  <!-- ① 原始图像 -->
+  <rect x="30" y="105" width="212" height="300" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="136" y="135" text-anchor="middle" fill="#334155">① 原始图像</text>
+  <use href="#scene" transform="translate(48 196) scale(0.898 0.673)"/>
+  <rect x="48" y="196" width="176" height="132" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text class="small" x="136" y="186" text-anchor="middle">800 × 600</text>
+  <text class="small" x="136" y="352" text-anchor="middle">原图尺寸任意，如 800×600</text>
+  <text class="small" x="136" y="374" text-anchor="middle">长宽比也不一定是 1:1</text>
+  <text x="257" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">缩放</text>
+  <path class="arrow" d="M245 250 H269"/>
+
+  <!-- ② 缩放为 448×448 -->
+  <rect x="272" y="105" width="212" height="300" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="378" y="135" text-anchor="middle" fill="#334155">② 缩放为 448×448</text>
+  <use href="#scene" transform="translate(290 150) scale(0.898)"/>
+  <rect x="365.43" y="250.57" width="25.14" height="25.14" fill="#fdba74" opacity="0.55"/>
+  <path class="grid" d="M315.14 150V326 M340.29 150V326 M365.43 150V326 M390.57 150V326 M415.71 150V326 M440.86 150V326 M290 175.14H466 M290 200.29H466 M290 225.43H466 M290 250.57H466 M290 275.71H466 M290 300.86H466"/>
+  <rect x="365.43" y="250.57" width="25.14" height="25.14" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+  <rect x="336.7" y="226.3" width="70" height="61.1" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="371.7" cy="256.9" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="290" y="150" width="176" height="176" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text class="small" x="378" y="348" text-anchor="middle">红点为狗的中心，蓝框为框 1</text>
+  <text class="small" x="378" y="368" text-anchor="middle">虚线示意 7×7 个对应区域</text>
+  <text class="small" x="378" y="388" text-anchor="middle">每块 64×64，图像不会被切分</text>
+  <path class="arrow" d="M487 250 H511"/>
+
+  <!-- ③ 卷积网络 -->
+  <rect x="514" y="105" width="212" height="300" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="620" y="135" text-anchor="middle" fill="#1d4ed8">③ 卷积网络</text>
+  <text class="shape" x="620" y="162" text-anchor="middle">输入 448×448×3</text>
+  <path class="arrow-v" d="M620 168 V177"/>
+  <rect x="534" y="180" width="172" height="28" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="step" x="620" y="199" text-anchor="middle">24 个卷积层</text>
+  <path class="arrow-v" d="M620 208 V217"/>
+  <text class="shape" x="620" y="234" text-anchor="middle">7×7×1024 特征图</text>
+  <path class="arrow-v" d="M620 240 V249"/>
+  <rect x="534" y="252" width="172" height="28" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="step" x="620" y="271" text-anchor="middle">展平 + 2 个全连接层</text>
+  <path class="arrow-v" d="M620 280 V289"/>
+  <text class="shape" x="620" y="306" text-anchor="middle">1470 个数</text>
+  <path class="arrow-v" d="M620 312 V321"/>
+  <rect x="534" y="324" width="172" height="28" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="step" x="620" y="343" text-anchor="middle">重排为 7×7×30</text>
+  <text class="label" x="620" y="382" text-anchor="middle">整幅图只前向一次</text>
+  <path class="arrow" d="M729 250 H753"/>
+
+  <!-- ④ 输出张量 -->
+  <rect x="756" y="105" width="212" height="300" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="862" y="135" text-anchor="middle" fill="#c2410c">④ 输出张量</text>
+  <rect x="793" y="148" width="154" height="154" fill="#ffedd5" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="785" y="156" width="154" height="154" fill="#ffedd5" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="777" y="164" width="154" height="154" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <path d="M799 164V318 M821 164V318 M843 164V318 M865 164V318 M887 164V318 M909 164V318 M777 186H931 M777 208H931 M777 230H931 M777 252H931 M777 274H931 M777 296H931" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="843" y="252" width="22" height="22" fill="#c2410c"/>
+  <text class="label" x="862" y="344" text-anchor="middle">7 × 7 × 30 = 1470 个数</text>
+  <text class="small" x="862" y="366" text-anchor="middle">每个位置对应原图一块区域</text>
+  <text class="small" x="862" y="388" text-anchor="middle">深橙色：负责狗的位置</text>
+  <path class="arrow" d="M971 250 H995"/>
+
+  <!-- ⑤ 后处理 -->
+  <rect x="998" y="105" width="212" height="300" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="panel-title" x="1104" y="135" text-anchor="middle" fill="#6d28d9">⑤ 后处理</text>
+  <g fill="#ffffff" stroke="#6d28d9" stroke-width="1.5">
+    <rect x="1012" y="152" width="184" height="34" rx="8"/>
+    <rect x="1012" y="198" width="184" height="34" rx="8"/>
+    <rect x="1012" y="244" width="184" height="34" rx="8"/>
+    <rect x="1012" y="290" width="184" height="34" rx="8"/>
+  </g>
+  <rect x="1012" y="336" width="184" height="34" rx="8" fill="#6d28d9"/>
+  <g fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-small)">
+    <path d="M1104 186 V195"/><path d="M1104 232 V241"/><path d="M1104 278 V287"/><path d="M1104 324 V333"/>
+  </g>
+  <text class="step" x="1104" y="174" text-anchor="middle">类别概率 × 置信度</text>
+  <text class="step" x="1104" y="220" text-anchor="middle">按阈值过滤低分框</text>
+  <text class="step" x="1104" y="266" text-anchor="middle">还原为像素坐标</text>
+  <text class="step" x="1104" y="312" text-anchor="middle">NMS 去除重复框</text>
+  <text class="step" x="1104" y="358" text-anchor="middle" fill="#ffffff" font-weight="700">最终检测框</text>
+
+  <!-- 一个位置的 30 个数 -->
+  <rect x="30" y="425" width="1180" height="150" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="50" y="457" fill="#334155">深橙色位置的 30 个数 = 2 个框 × 5 个数 + 20 个类别概率</text>
+  <text class="small" x="1190" y="457" text-anchor="end">两个框各有自己的位置与置信度，类别概率只有一套</text>
+  <g stroke="#ffffff" stroke-width="2">
+    <rect x="80" y="472" width="180" height="40" fill="#2563eb"/>
+    <rect x="260" y="472" width="180" height="40" fill="#0f766e"/>
+    <rect x="440" y="472" width="720" height="40" fill="#fdba74"/>
+    <rect x="836" y="472" width="36" height="40" fill="#c2410c"/>
+  </g>
+  <path d="M116 472V512 M152 472V512 M188 472V512 M224 472V512 M296 472V512 M332 472V512 M368 472V512 M404 472V512 M476 472V512 M512 472V512 M548 472V512 M584 472V512 M620 472V512 M656 472V512 M692 472V512 M728 472V512 M764 472V512 M800 472V512 M872 472V512 M908 472V512 M944 472V512 M980 472V512 M1016 472V512 M1052 472V512 M1088 472V512 M1124 472V512" stroke="#ffffff" stroke-width="2"/>
+  <g class="cell" text-anchor="middle">
+    <text x="98" y="497" fill="#ffffff">x</text><text x="134" y="497" fill="#ffffff">y</text><text x="170" y="497" fill="#ffffff">w</text><text x="206" y="497" fill="#ffffff">h</text><text x="242" y="497" fill="#ffffff">s</text>
+    <text x="278" y="497" fill="#ffffff">x</text><text x="314" y="497" fill="#ffffff">y</text><text x="350" y="497" fill="#ffffff">w</text><text x="386" y="497" fill="#ffffff">h</text><text x="422" y="497" fill="#ffffff">s</text>
+    <text x="854" y="497" fill="#ffffff">狗</text>
+  </g>
+  <path d="M82 522 V528 H258 V522 M262 522 V528 H438 V522 M442 522 V528 H1158 V522" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="label" x="170" y="552" text-anchor="middle" fill="#1d4ed8">框 1：位置 + 置信度</text>
+  <text class="label" x="350" y="552" text-anchor="middle" fill="#0f766e">框 2：位置 + 置信度</text>
+  <text class="label" x="800" y="552" text-anchor="middle" fill="#c2410c">20 个条件类别概率 Pr(类别 | 物体)，两个框共用</text>
+
+  <!-- 计算示例 -->
+  <rect x="30" y="595" width="580" height="160" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="50" y="627" fill="#334155">还原坐标</text>
+  <text class="small" x="590" y="627" text-anchor="end">橙色区域：第 4 行、第 3 列（从 0 计数）</text>
+  <text class="label" x="50" y="656">框 1：x = 0.25，y = 0.25，w = 0.40，h = 0.35</text>
+  <text class="label" x="50" y="682">中心：(3 + 0.25) ÷ 7 × 448 = 208 px，(4 + 0.25) ÷ 7 × 448 = 272 px</text>
+  <text class="label" x="50" y="708">宽高：0.40 × 448 ≈ 179 px，0.35 × 448 ≈ 157 px</text>
+  <text class="label" x="50" y="734">换回 800×600 原图：中心 ≈ (371, 364) px，宽高 = 320 × 210 px</text>
+
+  <rect x="630" y="595" width="580" height="160" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="650" y="627" fill="#334155">计算类别得分</text>
+  <text class="label" x="650" y="656">框 1 置信度 s = 0.90，Pr(狗 | 物体) = 0.80</text>
+  <text class="label" x="650" y="682">狗的得分 = 0.80 × 0.90 = 0.72</text>
+  <text class="label" x="650" y="708">整图共 7×7×2 = 98 个框，过滤与 NMS 后只留下少数</text>
+</svg>
