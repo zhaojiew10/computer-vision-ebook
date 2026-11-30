@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" role="img" aria-labelledby="title desc">
+  <title id="title">两阶段检测器的基本流程</title>
+  <desc id="desc">第一阶段从整幅图像中提出候选区域，第二阶段对每个候选区域分类并精修边界框，最后去重输出</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-small" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#c2410c"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .question { font-size: 16px; fill: #475569; }
+      .label { font-size: 17px; }
+      .tag { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+    <g id="scene">
+      <rect width="225" height="170" fill="#e0f2fe"/>
+      <rect y="128" width="225" height="42" fill="#dcfce7"/>
+      <path d="M170 128 C 200 118, 212 96, 200 80" fill="none" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="122" cy="120" rx="56" ry="36" fill="#94a3b8"/>
+      <circle cx="82" cy="74" r="27" fill="#94a3b8"/>
+      <polygon points="60,62 63,32 80,50" fill="#94a3b8"/>
+      <polygon points="86,48 102,31 105,62" fill="#94a3b8"/>
+      <circle cx="73" cy="72" r="3" fill="#0f172a"/>
+      <circle cx="92" cy="72" r="3" fill="#0f172a"/>
+    </g>
+  </defs>
+  <rect width="1240" height="640" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">两阶段检测器：先找区域，再识别与精修</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">第一阶段只回答“哪里可能有物体”，第二阶段逐个候选回答“是什么、准确在哪里”</text>
+
+  <!-- 输入图像 -->
+  <rect x="30" y="110" width="265" height="400" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="162.5" y="145" text-anchor="middle" fill="#334155">输入图像</text>
+  <text class="question" x="162.5" y="172" text-anchor="middle">检测任务的起点</text>
+  <use href="#scene" x="50" y="188"/>
+  <text class="label" x="162.5" y="400" text-anchor="middle">整幅图像</text>
+  <text class="label" x="162.5" y="430" text-anchor="middle">物体的数量和位置</text>
+  <text class="label" x="162.5" y="460" text-anchor="middle">事先都不知道</text>
+  <path class="arrow" d="M298 310 H330"/>
+
+  <!-- 第一阶段 -->
+  <rect x="335" y="110" width="265" height="400" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <text class="panel-title" x="467.5" y="145" text-anchor="middle" fill="#0f766e">第一阶段：区域建议</text>
+  <text class="question" x="467.5" y="172" text-anchor="middle">哪里可能有物体？</text>
+  <use href="#scene" x="355" y="188"/>
+  <g transform="translate(355 188)" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4">
+    <rect x="38" y="22" width="112" height="128"/>
+    <rect x="70" y="40" width="120" height="125"/>
+    <rect x="50" y="28" width="132" height="134"/>
+    <rect x="8" y="8" width="82" height="82"/>
+    <rect x="132" y="12" width="84" height="66"/>
+    <rect x="100" y="92" width="112" height="72"/>
+    <rect x="18" y="100" width="92" height="64"/>
+    <rect x="150" y="40" width="68" height="100"/>
+  </g>
+  <text class="label" x="467.5" y="400" text-anchor="middle">提出大量候选框：</text>
+  <text class="label" x="467.5" y="430" text-anchor="middle">选择性搜索约 2000 个</text>
+  <text class="label" x="467.5" y="460" text-anchor="middle">RPN 约 300 个</text>
+  <text class="label" x="467.5" y="490" text-anchor="middle">不区分具体类别</text>
+  <path class="arrow" d="M603 310 H635"/>
+
+  <!-- 第二阶段 -->
+  <rect x="640" y="110" width="265" height="400" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="772.5" y="145" text-anchor="middle" fill="#c2410c">第二阶段：分类与精修</text>
+  <text class="question" x="772.5" y="172" text-anchor="middle">是什么？准确在哪里？</text>
+  <use href="#scene" x="660" y="188"/>
+  <g transform="translate(660 188)">
+    <rect x="38" y="22" width="112" height="128" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="52" y="26" width="164" height="134" fill="none" stroke="#c2410c" stroke-width="3.5"/>
+    <path d="M152 88 L208 88" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-small)"/>
+    <path d="M152 150 L208 157" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-small)"/>
+  </g>
+  <text class="label" x="772.5" y="400" text-anchor="middle">对每个候选区域：</text>
+  <text class="label" x="772.5" y="430" text-anchor="middle">分类 → 猫 0.96</text>
+  <text class="label" x="772.5" y="460" text-anchor="middle">回归 → 修正框的位置和大小</text>
+  <text class="question" x="772.5" y="490" text-anchor="middle">虚线为候选框，实线为精修后</text>
+  <path class="arrow" d="M908 310 H940"/>
+
+  <!-- 输出 -->
+  <rect x="945" y="110" width="265" height="400" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="panel-title" x="1077.5" y="145" text-anchor="middle" fill="#6d28d9">检测结果</text>
+  <text class="question" x="1077.5" y="172" text-anchor="middle">交给下游程序</text>
+  <use href="#scene" x="965" y="188"/>
+  <g transform="translate(965 188)">
+    <rect x="52" y="26" width="164" height="134" fill="none" stroke="#6d28d9" stroke-width="3.5"/>
+    <rect x="50.25" y="4" width="68" height="22" fill="#6d28d9"/>
+    <text class="tag" x="84.25" y="20" text-anchor="middle">猫 0.96</text>
+  </g>
+  <text class="label" x="1077.5" y="400" text-anchor="middle">丢弃背景和低分框</text>
+  <text class="label" x="1077.5" y="430" text-anchor="middle">NMS 去除重复框</text>
+  <text class="label" x="1077.5" y="460" text-anchor="middle">输出类别、置信度</text>
+  <text class="label" x="1077.5" y="490" text-anchor="middle">与边界框</text>
+
+  <rect x="30" y="534" width="1180" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="620" y="567" text-anchor="middle">第一阶段：R-CNN 与 Fast R-CNN 用选择性搜索；Faster R-CNN 改用 RPN，并与第二阶段共享卷积特征</text>
+  <text class="label" x="620" y="597" text-anchor="middle">第二阶段：R-CNN 用 SVM 分类、线性回归修框；Fast R-CNN 与 Faster R-CNN 经 RoI 池化后接分类与回归两个分支</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" role="img" aria-labelledby="title desc">
+  <title id="title">Fast R-CNN 的结构与流程</title>
+  <desc id="desc">整幅图只经过一次 VGG16 得到共享特征图，选择性搜索的候选框投影到特征图上，经 RoI Pooling 得到定长特征，再由分类与回归两个分支联合预测</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-teal" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 Z" fill="#0f766e"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 21px; font-weight: 700; }
+      .label { font-size: 16px; }
+      .small { font-size: 14px; fill: #475569; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+      .arrow-teal { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#arrow-teal); }
+      .grid { stroke: #93c5fd; stroke-width: 1; }
+    </style>
+    <g id="scene">
+      <rect width="225" height="170" fill="#e0f2fe"/>
+      <rect y="128" width="225" height="42" fill="#dcfce7"/>
+      <path d="M170 128 C 200 118, 212 96, 200 80" fill="none" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="122" cy="120" rx="56" ry="36" fill="#94a3b8"/>
+      <circle cx="82" cy="74" r="27" fill="#94a3b8"/>
+      <polygon points="60,62 63,32 80,50" fill="#94a3b8"/>
+      <polygon points="86,48 102,31 105,62" fill="#94a3b8"/>
+      <circle cx="73" cy="72" r="3" fill="#0f172a"/>
+      <circle cx="92" cy="72" r="3" fill="#0f172a"/>
+    </g>
+    <g id="cnn">
+      <rect x="0" y="0" width="16" height="90" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="24" y="10" width="16" height="70" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="48" y="20" width="16" height="50" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="72" y="30" width="16" height="30" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+    </g>
+    <g id="fmap">
+      <rect x="0" y="0" width="150" height="105" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <path class="grid" d="M15 0V105 M30 0V105 M45 0V105 M60 0V105 M75 0V105 M90 0V105 M105 0V105 M120 0V105 M135 0V105 M0 15H150 M0 30H150 M0 45H150 M0 60H150 M0 75H150 M0 90H150"/>
+    </g>
+    <g id="roipool">
+      <rect x="0" y="0" width="98" height="98" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+      <path d="M14 0V98 M28 0V98 M42 0V98 M56 0V98 M70 0V98 M84 0V98 M0 14H98 M0 28H98 M0 42H98 M0 56H98 M0 70H98 M0 84H98" stroke="#a78bfa" stroke-width="1"/>
+    </g>
+    <g id="heads">
+      <rect x="950" y="160" width="240" height="40" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+      <text class="label" x="1070" y="186" text-anchor="middle">全连接层</text>
+      <path d="M1010 200 V218 M1130 200 V218" stroke="#c2410c" stroke-width="2"/>
+      <rect x="950" y="218" width="115" height="58" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+      <text class="label" x="1007.5" y="243" text-anchor="middle" font-weight="700">分类分支</text>
+      <text class="small" x="1007.5" y="266" text-anchor="middle">类别概率</text>
+      <rect x="1075" y="218" width="115" height="58" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+      <text class="label" x="1132.5" y="243" text-anchor="middle" font-weight="700">回归分支</text>
+      <text class="small" x="1132.5" y="266" text-anchor="middle">dx, dy, dw, dh</text>
+    </g>
+  </defs>
+  <rect width="1240" height="640" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">Fast R-CNN：整图只算一次特征，候选在特征图上取特征</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">候选仍来自网络之外的选择性搜索；RoI Pooling 把大小不一的候选整理成定长特征，两个分支联合训练</text>
+
+  <!-- 输入图像 -->
+  <rect x="30" y="110" width="170" height="260" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="115" y="145" text-anchor="middle" fill="#334155">输入图像</text>
+  <use href="#scene" transform="translate(42 162) scale(0.65)"/>
+  <text class="label" x="115" y="310" text-anchor="middle">整幅图像</text>
+  <text class="label" x="115" y="336" text-anchor="middle">只输入一次</text>
+  <path class="arrow" d="M203 230 H237"/>
+
+  <!-- 骨干 -->
+  <rect x="245" y="110" width="170" height="260" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="330" y="145" text-anchor="middle" fill="#1d4ed8">骨干网络</text>
+  <use href="#cnn" x="286" y="173"/>
+  <text class="label" x="330" y="310" text-anchor="middle">VGG16</text>
+  <text class="label" x="330" y="336" text-anchor="middle">整图只前向一次</text>
+  <path class="arrow" d="M418 230 H452"/>
+
+  <!-- 共享特征图 -->
+  <rect x="460" y="110" width="210" height="260" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="565" y="145" text-anchor="middle" fill="#1d4ed8">共享特征图</text>
+  <use href="#fmap" x="490" y="165"/>
+  <g fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 4">
+    <rect x="502" y="177" width="64" height="72"/>
+    <rect x="550" y="198" width="72" height="56"/>
+    <rect x="590" y="172" width="38" height="38"/>
+  </g>
+  <text class="label" x="565" y="310" text-anchor="middle">候选框按坐标投影</text>
+  <text class="label" x="565" y="336" text-anchor="middle">成为大小不一的 RoI</text>
+  <path class="arrow" d="M673 230 H707"/>
+
+  <!-- RoI Pooling -->
+  <rect x="715" y="110" width="170" height="260" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="panel-title" x="800" y="145" text-anchor="middle" fill="#6d28d9">RoI 池化</text>
+  <use href="#roipool" x="751" y="168"/>
+  <text class="label" x="800" y="310" text-anchor="middle">每个 RoI 都变成</text>
+  <text class="label" x="800" y="336" text-anchor="middle">7×7×512 定长特征</text>
+  <path class="arrow" d="M888 230 H922"/>
+
+  <!-- 两个分支 -->
+  <rect x="930" y="110" width="280" height="260" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="1070" y="145" text-anchor="middle" fill="#c2410c">两个预测分支</text>
+  <use href="#heads"/>
+  <text class="label" x="1070" y="310" text-anchor="middle">分类：类别及概率</text>
+  <text class="label" x="1070" y="336" text-anchor="middle">回归：修正候选框中心与宽高</text>
+
+  <!-- 选择性搜索（网络之外） -->
+  <path class="arrow-teal" d="M115 374 V455 H237"/>
+  <rect x="245" y="405" width="170" height="100" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" stroke-dasharray="8 6"/>
+  <text class="panel-title" x="330" y="438" text-anchor="middle" fill="#0f766e">选择性搜索</text>
+  <text class="label" x="330" y="465" text-anchor="middle">约 2000 个候选</text>
+  <text class="small" x="330" y="490" text-anchor="middle">在网络之外，不参与学习</text>
+  <path class="arrow-teal" d="M418 455 H565 V378"/>
+  <text class="small" x="491" y="444" text-anchor="middle">候选框坐标</text>
+
+  <rect x="30" y="530" width="1180" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="620" y="564" text-anchor="middle">改进：一次骨干前向替代约 2000 次独立前向；分类与回归联合训练，L<tspan dy="5" font-size="12">det</tspan><tspan dy="-5"> = L</tspan><tspan dy="5" font-size="12">cls</tspan><tspan dy="-5"> + L</tspan><tspan dy="5" font-size="12">reg</tspan></text>
+  <text class="label" x="620" y="596" text-anchor="middle">遗留瓶颈：选择性搜索仍在网络之外，速度慢，候选质量也不能随训练改进</text>
+</svg>
