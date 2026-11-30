@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+  <title id="title">检测器选择与部署折中的决策流程</title>
+  <desc id="desc">从部署需求与硬件约束开始，先判断是否要求实时或低延迟。不要求时可优先评估 Faster R-CNN；要求时继续判断是否部署在 CPU、移动端或边缘设备，是则评估 MobileNet 等轻量骨干的 SSD。若有 GPU 或加速器，再根据目标尺寸和比例是否稳定，分别评估 SSD 或优化后的 YOLO。所有方向最终都必须在同一数据集与硬件上验证 mAP、小目标表现、延迟、显存和后处理，决策图只是选型起点。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .node-title { font-size: 18px; font-weight: 700; }
+      .label { font-size: 15px; }
+      .small { font-size: 13px; fill: #475569; }
+      .branch { font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 2.5; marker-end: url(#arrow); }
+      .guide { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="760" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">检测器选择：从部署约束到统一实测</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">先判断实时性与平台，再结合目标尺度选择候选方向</text>
+
+  <!-- 起点 -->
+  <rect x="30" y="240" width="160" height="110" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="node-title" x="110" y="277" text-anchor="middle">部署需求</text>
+  <text class="label" x="110" y="307" text-anchor="middle">数据与硬件约束</text>
+  <text class="small" x="110" y="332" text-anchor="middle">精度 · 延迟 · 生态</text>
+  <path class="arrow" d="M193 295 H223"/>
+
+  <!-- 决策 1 -->
+  <rect x="230" y="240" width="190" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="small" x="325" y="266" text-anchor="middle">决策 1</text>
+  <text class="node-title" x="325" y="296" text-anchor="middle">是否要求实时</text>
+  <text class="label" x="325" y="325" text-anchor="middle">或有严格低延迟？</text>
+
+  <!-- 否：精度优先 -->
+  <path class="arrow" d="M325 237 V170 H513"/>
+  <text class="branch" x="342" y="218">否</text>
+  <rect x="520" y="110" width="250" height="120" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="node-title" x="645" y="147" text-anchor="middle">优先评估 Faster R-CNN</text>
+  <text class="label" x="645" y="177" text-anchor="middle">精度优先、延迟约束较松</text>
+  <text class="small" x="645" y="204" text-anchor="middle">检查小目标、候选数与显存</text>
+
+  <!-- 是：部署平台 -->
+  <path class="arrow" d="M423 295 H473"/>
+  <text class="branch" x="436" y="281">是</text>
+  <rect x="480" y="240" width="200" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="small" x="580" y="266" text-anchor="middle">决策 2</text>
+  <text class="node-title" x="580" y="296" text-anchor="middle">CPU、移动端</text>
+  <text class="label" x="580" y="325" text-anchor="middle">或边缘设备？</text>
+
+  <!-- 是：轻量 SSD -->
+  <path class="arrow" d="M580 353 V393"/>
+  <text class="branch" x="597" y="385">是</text>
+  <rect x="480" y="400" width="210" height="130" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text class="node-title" x="585" y="437" text-anchor="middle">轻量 SSD</text>
+  <text class="label" x="585" y="466" text-anchor="middle">MobileNet 等骨干</text>
+  <text class="small" x="585" y="492" text-anchor="middle">核对默认框与端侧延迟</text>
+  <text class="small" x="585" y="514" text-anchor="middle">压缩后重新验证</text>
+
+  <!-- 否：GPU / 加速器，再看目标尺度 -->
+  <path class="arrow" d="M683 295 H733"/>
+  <text class="branch" x="696" y="281">否</text>
+  <rect x="740" y="240" width="200" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="small" x="840" y="266" text-anchor="middle">决策 3 · GPU / 加速器</text>
+  <text class="node-title" x="840" y="296" text-anchor="middle">目标尺寸与比例</text>
+  <text class="label" x="840" y="325" text-anchor="middle">是否较稳定？</text>
+
+  <!-- 稳定：SSD -->
+  <path class="arrow" d="M840 237 V170 H1003"/>
+  <text class="branch" x="857" y="218">是</text>
+  <rect x="1010" y="110" width="200" height="120" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="node-title" x="1110" y="147" text-anchor="middle">优先评估 SSD</text>
+  <text class="label" x="1110" y="177" text-anchor="middle">利用可预测的</text>
+  <text class="label" x="1110" y="201" text-anchor="middle">默认框形状先验</text>
+
+  <!-- 变化大：优化后的 YOLO -->
+  <path class="arrow" d="M840 353 V455 H1003"/>
+  <text class="branch" x="857" y="405">否 / 变化大</text>
+  <rect x="1010" y="400" width="200" height="130" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="node-title" x="1110" y="437" text-anchor="middle">优化后的 YOLO</text>
+  <text class="label" x="1110" y="466" text-anchor="middle">评估多尺度能力</text>
+  <text class="small" x="1110" y="492" text-anchor="middle">检查训练数据是否覆盖</text>
+  <text class="small" x="1110" y="514" text-anchor="middle">目标类型与尺度变化</text>
+
+  <!-- 所有分支都需实测 -->
+  <path class="arrow" d="M620 553 V573"/>
+  <text class="small" x="620" y="548" text-anchor="middle">所有候选方向都必须经过统一验证</text>
+
+  <rect x="30" y="580" width="1180" height="150" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="node-title" x="620" y="614" text-anchor="middle">同一数据集、同一硬件、同一计时口径，再决定部署模型</text>
+
+  <rect x="52" y="635" width="264" height="55" rx="10" fill="#eff6ff"/>
+  <text class="label" x="184" y="659" text-anchor="middle">检测质量</text>
+  <text class="small" x="184" y="680" text-anchor="middle">mAP · 小目标 · 困难样本</text>
+
+  <rect x="334" y="635" width="264" height="55" rx="10" fill="#f0fdf4"/>
+  <text class="label" x="466" y="659" text-anchor="middle">运行性能</text>
+  <text class="small" x="466" y="680" text-anchor="middle">预热后延迟 · FPS · 吞吐量</text>
+
+  <rect x="616" y="635" width="264" height="55" rx="10" fill="#fff7ed"/>
+  <text class="label" x="748" y="659" text-anchor="middle">资源与后处理</text>
+  <text class="small" x="748" y="680" text-anchor="middle">显存 · 候选数 · NMS</text>
+
+  <rect x="898" y="635" width="290" height="55" rx="10" fill="#f5f3ff"/>
+  <text class="label" x="1043" y="659" text-anchor="middle">工程约束</text>
+  <text class="small" x="1043" y="680" text-anchor="middle">生态 · 量化 / 剪枝后复测</text>
+
+  <text class="small" x="620" y="716" text-anchor="middle">这是选型启发式，不是按模型家族固定排序；更换骨干、输入尺寸或压缩方法后需重新测试。</text>
+</svg>

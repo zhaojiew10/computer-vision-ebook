@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 990" role="img" aria-labelledby="title desc">
+  <title id="title">SSD 的完整预测流程与性能含义</title>
+  <desc id="desc">SSD300 与 SSD512 是两个模型版本，输入尺寸二选一，并非同时输入或重复前向。输入图像经骨干网络一次前向，在骨干不同深度及 SSD 附加卷积层得到 38×38、19×19、10×10、5×5、3×3、1×1 等层级特征；浅层分辨率高、细节多，深层感受野更大。各位置布置不同尺度和长宽比的默认框，卷积检测头并行预测类别分数和四个框偏移量；各层结果统一解码、过滤低分候选并执行 NMS，最终输出类别、置信度和检测框。下方列出一次前向、多尺度覆盖与输入尺寸的性能含义，以及 SSD300 和 SSD512 的原始论文指标。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-small" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 18px; font-weight: 700; }
+      .label { font-size: 15px; }
+      .small { font-size: 13px; fill: #475569; }
+      .tiny { font-size: 12px; fill: #475569; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 2.5; marker-end: url(#arrow); }
+      .inner-arrow { fill: none; stroke: #2563eb; stroke-width: 1.5; marker-end: url(#arrow-small); }
+      .grid { fill: none; stroke: #64748b; stroke-width: 1; }
+    </style>
+    <g id="scene">
+      <rect width="140" height="104" rx="8" fill="#e0f2fe"/>
+      <circle cx="108" cy="26" r="13" fill="#fde68a"/>
+      <path d="M0 78 L35 43 L62 70 L88 49 L140 91 V104 H0 Z" fill="#86efac"/>
+      <path d="M0 87 L42 62 L75 87 L106 66 L140 88 V104 H0 Z" fill="#22c55e" opacity="0.75"/>
+      <rect x="25" y="42" width="47" height="43" rx="5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <rect x="79" y="49" width="42" height="31" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect width="1240" height="990" fill="#f8fafc"/>
+  <text class="title" x="620" y="48" text-anchor="middle">SSD：一次前向中的完整预测流程</text>
+  <text class="subtitle" x="620" y="80" text-anchor="middle">多尺度特征与默认框共同产生候选，所有层统一解码、筛选并去重</text>
+
+  <!-- ① 输入：两个模型版本的尺寸二选一 -->
+  <rect x="30" y="112" width="160" height="356" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="110" y="143" text-anchor="middle">① 输入尺寸</text>
+  <text class="small" x="110" y="168" text-anchor="middle">按模型版本二选一</text>
+  <use href="#scene" transform="translate(40 184)"/>
+  <rect x="40" y="184" width="140" height="104" rx="8" fill="none" stroke="#94a3b8"/>
+  <text class="label" x="110" y="315" text-anchor="middle">缩放到所选尺寸</text>
+  <rect x="45" y="331" width="130" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="110" y="353" text-anchor="middle" font-size="13">SSD300：300×300</text>
+  <rect x="45" y="375" width="130" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="110" y="397" text-anchor="middle" font-size="13">SSD512：512×512</text>
+  <text class="small" x="110" y="432" text-anchor="middle">只选择一种，不重复输入</text>
+  <text class="tiny" x="110" y="452" text-anchor="middle">大输入保留更多空间细节</text>
+
+  <path class="arrow" d="M193 290 H210"/>
+
+  <!-- ② 不同层级的特征图 -->
+  <rect x="215" y="112" width="200" height="356" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="panel-title" x="315" y="143" text-anchor="middle">② 提取层级特征</text>
+  <text class="small" x="315" y="168" text-anchor="middle">骨干不同深度 + SSD 附加层</text>
+  <rect x="233" y="190" width="164" height="59" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="244" y="202" width="34" height="34" fill="#eff6ff" stroke="#2563eb"/>
+  <path class="grid" d="M255 202V236 M267 202V236 M244 213H278 M244 225H278"/>
+  <text class="label" x="337" y="213" text-anchor="middle">浅层特征</text>
+  <text class="small" x="337" y="236" text-anchor="middle">38×38 · 细节多</text>
+  <path class="inner-arrow" d="M315 252 V260"/>
+  <rect x="233" y="264" width="164" height="59" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="244" y="276" width="34" height="34" fill="#dbeafe" stroke="#2563eb"/>
+  <path class="grid" d="M261 276V310 M244 293H278"/>
+  <text class="label" x="337" y="287" text-anchor="middle">中间层特征</text>
+  <text class="small" x="337" y="310" text-anchor="middle">19×19 / 10×10</text>
+  <path class="inner-arrow" d="M315 326 V334"/>
+  <rect x="233" y="338" width="164" height="59" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="244" y="350" width="34" height="34" fill="#bfdbfe" stroke="#2563eb"/>
+  <path class="grid" d="M261 350V384 M244 367H278"/>
+  <text class="label" x="337" y="361" text-anchor="middle">深层 / 附加层</text>
+  <text class="tiny" x="337" y="384" text-anchor="middle">5×5 / 3×3 / 1×1</text>
+  <text class="small" x="315" y="420" text-anchor="middle">分辨率降低，感受野增大</text>
+  <rect x="232" y="430" width="166" height="27" rx="13.5" fill="#dbeafe"/>
+  <text class="tiny" x="315" y="448" text-anchor="middle">一次前向，并非重复运行</text>
+
+  <path class="arrow" d="M418 290 H435"/>
+
+  <!-- ③ 默认框 -->
+  <rect x="440" y="112" width="190" height="356" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text class="panel-title" x="535" y="143" text-anchor="middle">③ 布置默认框</text>
+  <text class="small" x="535" y="168" text-anchor="middle">每个位置预设形状先验</text>
+  <g transform="translate(467 193)">
+    <rect width="136" height="126" rx="10" fill="#ffffff" stroke="#bbf7d0"/>
+    <path d="M45 0V126 M90 0V126 M0 42H136 M0 84H136" stroke="#dcfce7"/>
+    <rect x="50" y="45" width="36" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <rect x="19" y="17" width="42" height="20" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <rect x="99" y="55" width="20" height="48" fill="none" stroke="#15803d" stroke-width="2"/>
+    <rect x="35" y="94" width="66" height="20" fill="none" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <text class="label" x="535" y="346" text-anchor="middle">不同尺度 × 不同长宽比</text>
+  <text class="small" x="535" y="377" text-anchor="middle">高分辨率层偏向小目标</text>
+  <text class="small" x="535" y="401" text-anchor="middle">低分辨率层偏向大目标</text>
+  <rect x="464" y="422" width="142" height="27" rx="13.5" fill="#dcfce7"/>
+  <text class="tiny" x="535" y="440" text-anchor="middle">数量由具体配置决定</text>
+
+  <path class="arrow" d="M633 290 H650"/>
+
+  <!-- ④ 卷积预测 -->
+  <rect x="655" y="112" width="190" height="356" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="750" y="143" text-anchor="middle">④ 卷积检测头</text>
+  <text class="small" x="750" y="168" text-anchor="middle">各尺度并行预测每个候选</text>
+  <rect x="677" y="197" width="146" height="76" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text class="label" x="750" y="225" text-anchor="middle">类别分数</text>
+  <text class="small" x="750" y="251" text-anchor="middle">物体类别 / 背景</text>
+  <rect x="677" y="294" width="146" height="91" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <text class="label" x="750" y="322" text-anchor="middle">四个框修正量</text>
+  <text class="label" x="750" y="351" text-anchor="middle">Δx · Δy · Δw · Δh</text>
+  <text class="small" x="750" y="413" text-anchor="middle">3×3 卷积直接输出</text>
+  <text class="small" x="750" y="438" text-anchor="middle">无独立 RPN 候选阶段</text>
+
+  <path class="arrow" d="M848 290 H865"/>
+
+  <!-- ⑤ 汇总与后处理 -->
+  <rect x="870" y="112" width="190" height="356" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="panel-title" x="965" y="143" text-anchor="middle">⑤ 汇总与后处理</text>
+  <text class="small" x="965" y="168" text-anchor="middle">所有尺度进入同一坐标系</text>
+  <g fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4">
+    <rect x="891" y="194" width="148" height="46" rx="8"/>
+    <rect x="891" y="263" width="148" height="46" rx="8"/>
+    <rect x="891" y="332" width="148" height="46" rx="8"/>
+  </g>
+  <path class="inner-arrow" d="M965 242 V258"/>
+  <path class="inner-arrow" d="M965 311 V327"/>
+  <text class="label" x="965" y="215" text-anchor="middle">解码偏移量</text>
+  <text class="tiny" x="965" y="232" text-anchor="middle">还原默认框坐标</text>
+  <text class="label" x="965" y="284" text-anchor="middle">过滤低分候选</text>
+  <text class="tiny" x="965" y="301" text-anchor="middle">汇集各尺度预测</text>
+  <text class="label" x="965" y="361" text-anchor="middle">NMS 去除重复框</text>
+  <rect x="891" y="407" width="148" height="36" rx="18" fill="#ede9fe"/>
+  <text class="small" x="965" y="430" text-anchor="middle">跨层统一处理</text>
+
+  <path class="arrow" d="M1063 290 H1080"/>
+
+  <!-- ⑥ 最终输出 -->
+  <rect x="1085" y="112" width="125" height="356" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="1147" y="143" text-anchor="middle">⑥ 输出</text>
+  <use href="#scene" transform="translate(1093 180) scale(0.78)"/>
+  <rect x="1093" y="180" width="109" height="81" rx="6" fill="none" stroke="#94a3b8"/>
+  <text class="label" x="1147" y="294" text-anchor="middle">最终检测框</text>
+  <rect x="1098" y="316" width="99" height="30" rx="7" fill="#fee2e2"/>
+  <text class="small" x="1147" y="336" text-anchor="middle">类别</text>
+  <rect x="1098" y="356" width="99" height="30" rx="7" fill="#dbeafe"/>
+  <text class="small" x="1147" y="376" text-anchor="middle">置信度</text>
+  <rect x="1098" y="396" width="99" height="30" rx="7" fill="#dcfce7"/>
+  <text class="small" x="1147" y="416" text-anchor="middle">框坐标</text>
+
+  <!-- 注释：卷积检测头的输入与输出 -->
+  <rect x="30" y="495" width="1180" height="240" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="52" y="529">注释：卷积检测头的输入与输出</text>
+  <text class="small" x="1188" y="529" text-anchor="end">所有尺度采用相同的计算方式</text>
+
+  <rect x="52" y="551" width="360" height="128" rx="11" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="label" x="72" y="579" font-weight="700">输入：当前尺度的特征图</text>
+  <text x="232" y="611" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">H × W × C</text>
+  <text class="small" x="232" y="637" text-anchor="middle">H×W 为空间尺寸，C 为通道数</text>
+  <text class="small" x="232" y="662" text-anchor="middle">3×3 卷积读取 3×3×C 局部特征</text>
+
+  <path class="inner-arrow" d="M414 579 H428 V578 H440"/>
+  <path class="inner-arrow" d="M414 615 H428 V654 H440"/>
+  <text class="small" x="650" y="544" text-anchor="middle">每个空间位置预设 D 个默认框，共享该位置特征</text>
+  <rect x="445" y="551" width="410" height="55" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="label" x="650" y="574" text-anchor="middle">分类：D×(K+1) 个分数（含背景）</text>
+  <text class="small" x="650" y="595" text-anchor="middle">输出形状：H×W×[D×(K+1)]</text>
+  <rect x="445" y="625" width="410" height="61" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="label" x="650" y="649" text-anchor="middle">回归：每个默认框 4 个偏移量</text>
+  <text class="small" x="650" y="673" text-anchor="middle">输出 H×W×(D×4)：Δx、Δy、Δw、Δh</text>
+
+  <rect x="885" y="551" width="303" height="158" rx="11" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text class="label" x="1036" y="579" text-anchor="middle" font-weight="700">代入示例</text>
+  <text class="small" x="1036" y="606" text-anchor="middle">特征图：19×19×1024</text>
+  <text class="small" x="1036" y="632" text-anchor="middle">D=6，K=20（含背景为 21）</text>
+  <line x1="910" y1="648" x2="1163" y2="648" stroke="#ddd6fe"/>
+  <text class="label" x="1036" y="676" text-anchor="middle">分类输出：19×19×126</text>
+  <text class="label" x="1036" y="700" text-anchor="middle">回归输出：19×19×24</text>
+
+  <text class="small" x="52" y="710">默认框不是卷积输入，而是坐标与形状先验；它用于关联预测并解码最终坐标。</text>
+  <text class="small" x="52" y="729">不需要为每个候选裁剪原图或 RoI，卷积直接作用于整张特征图。</text>
+
+  <!-- 性能含义：下移，为卷积注释留出空间 -->
+  <g transform="translate(0 265)">
+  <!-- 性能含义 -->
+  <rect x="30" y="495" width="730" height="195" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="52" y="529">性能含义：多尺度不等于多次运行完整模型</text>
+  <rect x="52" y="551" width="208" height="102" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text class="label" x="156" y="581" text-anchor="middle" font-weight="700">一次前向</text>
+  <text class="small" x="156" y="608" text-anchor="middle">多尺度层共享骨干计算</text>
+  <text class="small" x="156" y="632" text-anchor="middle">保留单阶段低延迟结构</text>
+  <rect x="278" y="551" width="208" height="102" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text class="label" x="382" y="581" text-anchor="middle" font-weight="700">多尺度 + 形状先验</text>
+  <text class="small" x="382" y="608" text-anchor="middle">扩大目标尺寸覆盖范围</text>
+  <text class="small" x="382" y="632" text-anchor="middle">高分辨率层改善小目标</text>
+  <rect x="504" y="551" width="234" height="102" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+  <text class="label" x="621" y="581" text-anchor="middle" font-weight="700">更大输入，更高精度</text>
+  <text class="small" x="621" y="608" text-anchor="middle">空间信息更充分</text>
+  <text class="small" x="621" y="632" text-anchor="middle">实际延迟需按环境复测</text>
+
+  <!-- 原始指标 -->
+  <rect x="780" y="495" width="430" height="195" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="802" y="529">原始论文性能示例</text>
+  <text class="small" x="1188" y="529" text-anchor="end">NVIDIA Titan X · 12 GB</text>
+  <rect x="802" y="550" width="386" height="47" rx="9" fill="#eff6ff"/>
+  <text class="label" x="822" y="580" font-weight="700">SSD300</text>
+  <text class="label" x="972" y="580" text-anchor="middle">mAP 74.3</text>
+  <text class="label" x="1166" y="580" text-anchor="end" font-weight="700">59 FPS</text>
+  <rect x="802" y="607" width="386" height="47" rx="9" fill="#f0fdf4"/>
+  <text class="label" x="822" y="637" font-weight="700">SSD512</text>
+  <text class="label" x="972" y="637" text-anchor="middle">mAP 76.9</text>
+  <text class="small" x="1166" y="637" text-anchor="end">输入增大</text>
+  <text class="tiny" x="995" y="676" text-anchor="middle">指标须连同数据集、硬件与实现版本理解</text>
+  </g>
+</svg>
