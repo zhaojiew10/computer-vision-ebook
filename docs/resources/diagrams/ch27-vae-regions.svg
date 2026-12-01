@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">AE 的点编码与 VAE 的区域编码</title>
+  <desc id="desc">AE 把每张图编码为一个点，点之间的空隙未经训练，随机取点解码无意义；VAE 把每张图编码为一片区域，KL 项把区域拉向原点附近并互相重叠，随机取点能解码出数字，重叠处的重建偏模糊</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#334155"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; fill: #475569; }
+      .dim { font-size: 13px; fill: #334155; }
+      .pointer { fill: none; stroke: #334155; stroke-width: 1.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">AE 编码一个点，VAE 编码一片区域</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">同一个二维潜在空间里，随机取一个 z（黄色星号）去解码</text>
+  <rect x="40" y="110" width="540" height="450" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="310" y="146" text-anchor="middle" style="fill:#c2410c">AE：每张图一个确定的点</text>
+  <path d="M70 350 H550 M310 180 V520" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="dim" x="546" y="368" text-anchor="end">z₁</text>
+  <text class="dim" x="320" y="194" text-anchor="start">z₂</text>
+  <circle cx="150" cy="225" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="172" cy="238" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="160" cy="256" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="455" cy="238" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="478" cy="256" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="462" cy="270" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="190" cy="470" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="212" cy="482" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="168" cy="452" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <polygon points="330.0,382.0 333.2,390.6 342.4,391.0 335.2,396.7 337.6,405.5 330.0,400.5 322.4,405.5 324.8,396.7 317.6,391.0 326.8,390.6" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+  <path class="pointer" d="M348 410 L392 452"/>
+  <text class="small" x="400" y="470" text-anchor="start">落在没训练过的空隙</text>
+  <text class="small" x="400" y="490" text-anchor="start" style="fill:#b91c1c; font-weight:700">解码结果无意义</text>
+  <text class="dim" x="310" y="540" text-anchor="middle">训练只要求这些点能被还原，点与点之间没有约束</text>
+  <rect x="620" y="110" width="540" height="450" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="panel-title" x="890" y="146" text-anchor="middle" style="fill:#0f766e">VAE：每张图一片区域（μ 为中心，σ 为宽度）</text>
+  <path d="M650 350 H1130 M890 180 V520" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="dim" x="1126" y="368" text-anchor="end">z₁</text>
+  <text class="dim" x="900" y="194" text-anchor="start">z₂</text>
+  <circle cx="890" cy="350" r="150" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="dim" x="740" y="512" text-anchor="middle" style="fill:#475569; font-weight:700">虚线圆：先验 N(0, I)</text>
+  <ellipse cx="830" cy="300" rx="62" ry="40" transform="rotate(-20 830 300)" fill="#f97316" fill-opacity="0.22" stroke="#f97316" stroke-width="2"/>
+  <circle cx="830" cy="300" r="4" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="855" cy="330" rx="56" ry="36" transform="rotate(15 855 330)" fill="#f97316" fill-opacity="0.22" stroke="#f97316" stroke-width="2"/>
+  <circle cx="855" cy="330" r="4" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="930" cy="300" rx="60" ry="42" transform="rotate(25 930 300)" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="930" cy="300" r="4" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="955" cy="330" rx="54" ry="34" transform="rotate(-10 955 330)" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="955" cy="330" r="4" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="845" cy="410" rx="58" ry="36" transform="rotate(10 845 410)" fill="#16a34a" fill-opacity="0.22" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="845" cy="410" r="4" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <ellipse cx="920" cy="420" rx="60" ry="38" transform="rotate(-15 920 420)" fill="#16a34a" fill-opacity="0.22" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="920" cy="420" r="4" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <polygon points="893.0,379.0 896.2,387.6 905.4,388.0 898.2,393.7 900.6,402.5 893.0,397.5 885.4,402.5 887.8,393.7 880.6,388.0 889.8,387.6" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M830 300 L888 279" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="label" x="820" y="286" text-anchor="end" style="fill:#c2410c; font-weight:700">μ</text>
+  <text class="label" x="872" y="270" text-anchor="middle" style="fill:#c2410c; font-weight:700">σ</text>
+  <path class="pointer" d="M1000 250 L904 302"/>
+  <text class="small" x="1050" y="220" text-anchor="middle">3 和 8 的区域重叠</text>
+  <text class="small" x="1050" y="240" text-anchor="middle" style="fill:#b45309; font-weight:700">此处重建偏模糊</text>
+  <path class="pointer" d="M995 470 L908 402"/>
+  <text class="small" x="1000" y="488" text-anchor="start">落在被覆盖的区域</text>
+  <text class="small" x="1000" y="508" text-anchor="start" style="fill:#15803d; font-weight:700">能解码出数字</text>
+  <text class="dim" x="890" y="540" text-anchor="middle">训练时从区域里随机取 z 解码，整片区域都要像原图</text>
+  <circle cx="440" cy="581" r="7" fill="#f97316"/>
+  <text class="small" x="454" y="586" text-anchor="start">数字 3</text>
+  <circle cx="550" cy="581" r="7" fill="#3b82f6"/>
+  <text class="small" x="564" y="586" text-anchor="start">数字 8</text>
+  <circle cx="660" cy="581" r="7" fill="#16a34a"/>
+  <text class="small" x="674" y="586" text-anchor="start">数字 1</text>
+  <polygon points="780.0,568.0 783.2,576.6 792.4,577.0 785.2,582.7 787.6,591.5 780.0,586.5 772.4,591.5 774.8,582.7 767.6,577.0 776.8,576.6" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+  <text class="small" x="800" y="586" text-anchor="start">随机取的 z</text>
+  <rect x="40" y="610" width="1120" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="label" x="600" y="640" text-anchor="middle" style="font-weight:700">VAE 的区域位置由损失函数的两项拔河决定</text>
+  <text class="small" x="330" y="672" text-anchor="middle" style="fill:#c2410c">重建项：σ 越小、区域相距越远越容易还原</text>
+  <text class="label" x="600" y="672" text-anchor="middle">⇄</text>
+  <text class="small" x="870" y="672" text-anchor="middle" style="fill:#0f766e">KL 项：把 μ 拉回 0、把 σ 撑向 1</text>
+  <text class="dim" x="600" y="694" text-anchor="middle">结果：区域聚在原点附近、彼此重叠，又足够区分；β 越大，KL 一方力气越大</text>
+</svg>
