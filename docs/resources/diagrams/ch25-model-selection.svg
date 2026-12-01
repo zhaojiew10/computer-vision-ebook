@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">分割模型的选择路线</title>
+  <desc id="desc">先看类别是否固定且有足够标注：是则按是否需要区分个体选择 U-Net/FCN 或 Mask R-CNN；否则按提示方式选择 SAM 系列，点和框提示在单图用 SAM、视频用 SAM2，文字概念提示用 SAM3</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .q { font-size: 17px; font-weight: 700; fill: #1e3a8a; }
+      .leaf { font-size: 21px; font-weight: 700; }
+      .edge { font-size: 15px; fill: #1d4ed8; font-weight: 700; }
+      .small { font-size: 16px; fill: #475569; }
+      .dim { font-size: 14px; fill: #334155; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 2.2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">分割模型的选择路线</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">先看类别是否固定，再看是否要区分个体、怎样指定目标、输入是不是视频</text>
+  <rect x="410.0" y="118.0" width="380" height="64" rx="32" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="q" x="600" y="156" text-anchor="middle">类别固定，且能拿到足够的像素标注？</text>
+  <rect x="150.0" y="258.0" width="300" height="64" rx="32" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="q" x="300" y="296" text-anchor="middle">需要区分同类的不同个体？</text>
+  <rect x="750.0" y="258.0" width="300" height="64" rx="32" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="q" x="900" y="296" text-anchor="middle">怎样指定要分割的目标？</text>
+  <rect x="45.0" y="398.0" width="230" height="104" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+  <text class="leaf" x="160" y="430" text-anchor="middle" style="fill:#c2410c">U-Net / FCN</text>
+  <text class="dim" x="160" y="456" text-anchor="middle">语义分割：每像素一个类别</text>
+  <text class="dim" x="160" y="476" text-anchor="middle">第 22、23 章</text>
+  <rect x="295.0" y="398.0" width="250" height="104" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+  <text class="leaf" x="420" y="430" text-anchor="middle" style="fill:#c2410c">Mask R-CNN</text>
+  <text class="dim" x="420" y="456" text-anchor="middle">实例分割：类别＋框＋每实例掩膜</text>
+  <text class="dim" x="420" y="476" text-anchor="middle">第 24 章</text>
+  <rect x="605.0" y="408.0" width="270" height="64" rx="32" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text class="q" x="740" y="446" text-anchor="middle">输入是单幅图像还是视频？</text>
+  <rect x="925.0" y="398.0" width="230" height="104" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text class="leaf" x="1040" y="430" text-anchor="middle" style="fill:#0f766e">SAM3</text>
+  <text class="dim" x="1040" y="456" text-anchor="middle">按文字概念找出全部匹配实例</text>
+  <text class="dim" x="1040" y="476" text-anchor="middle">图像和视频均可</text>
+  <rect x="505.0" y="548.0" width="230" height="104" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text class="leaf" x="620" y="580" text-anchor="middle" style="fill:#0f766e">SAM</text>
+  <text class="dim" x="620" y="606" text-anchor="middle">单图提示分割</text>
+  <text class="dim" x="620" y="626" text-anchor="middle">返回多个候选掩膜</text>
+  <rect x="745.0" y="548.0" width="230" height="104" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text class="leaf" x="860" y="580" text-anchor="middle" style="fill:#0f766e">SAM2</text>
+  <text class="dim" x="860" y="606" text-anchor="middle">视频提示分割</text>
+  <text class="dim" x="860" y="626" text-anchor="middle">记忆库跨帧跟踪同一对象</text>
+  <path class="arrow" d="M600 182 L600 222 L300 222 L300 254"/>
+  <text class="edge" x="430" y="212" text-anchor="middle">是</text>
+  <path class="arrow" d="M600 222 L900 222 L900 254"/>
+  <text class="edge" x="760" y="212" text-anchor="middle">否：开放对象、交互标注</text>
+  <path class="arrow" d="M300 322 L300 362 L160 362 L160 394"/>
+  <text class="edge" x="210" y="352" text-anchor="middle">否</text>
+  <path class="arrow" d="M300 362 L420 362 L420 394"/>
+  <text class="edge" x="370" y="352" text-anchor="middle">是</text>
+  <path class="arrow" d="M900 322 L900 362 L740 362 L740 404"/>
+  <text class="edge" x="800" y="352" text-anchor="middle">点、框、掩膜</text>
+  <path class="arrow" d="M900 362 L1040 362 L1040 394"/>
+  <text class="edge" x="980" y="352" text-anchor="middle">文字概念</text>
+  <path class="arrow" d="M740 472 L740 512 L620 512 L620 544"/>
+  <text class="edge" x="660" y="502" text-anchor="middle">单幅图像</text>
+  <path class="arrow" d="M740 512 L860 512 L860 544"/>
+  <text class="edge" x="820" y="502" text-anchor="middle">视频</text>
+  <rect x="45" y="540" width="440" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="leaf" x="65" y="572" text-anchor="start" style="font-size:17px">两条路线可以组合</text>
+  <text class="dim" x="65" y="600" text-anchor="start">先用 SAM 提示生成初始掩膜，人工修正后作为标注，</text>
+  <text class="dim" x="65" y="622" text-anchor="start">再训练 U-Net 或 Mask R-CNN 用于固定类别的生产部署。</text>
+  <rect x="560" y="672" width="16" height="16" rx="3" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text class="dim" x="584" y="685" text-anchor="start">固定类别、监督训练</text>
+  <rect x="740" y="672" width="16" height="16" rx="3" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+  <text class="dim" x="764" y="685" text-anchor="start">SAM 系列：提示式、无需按任务微调</text>
+  <rect x="40" y="702" width="1120" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="dim" x="600" y="730" text-anchor="middle">SAM、SAM2 输出的掩膜不带类别；无论走哪条路线，都要在目标数据上验证效果，并对高风险结果保留人工复核</text>
+</svg>

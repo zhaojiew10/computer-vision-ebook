@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">U-Net 的对称结构与拼接机制</title>
+  <desc id="desc">编码器四级逐级减半高宽、加倍通道，瓶颈为 16×16×1024；解码器对称地逐级上采样，每一级把同尺寸的编码特征复制过来沿通道维拼接，再用卷积把通道减半</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-skip" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#7c3aed"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475569; }
+      .panel-title { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; fill: #475569; }
+      .name { font-size: 15px; font-weight: 700; }
+      .dim { font-size: 13px; fill: #334155; }
+      .note { font-size: 13px; fill: #1d4ed8; }
+      .skiptext { font-size: 13px; fill: #7c3aed; }
+      .code { font-family: Consolas,"Courier New",monospace; font-size: 14px; fill: #334155; }
+      .arrow { fill: none; stroke: #2563eb; stroke-width: 2.2; marker-end: url(#arrow); }
+      .skip { fill: none; stroke: #7c3aed; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#arrow-skip); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text class="title" x="600" y="48" text-anchor="middle">U-Net：对称的收缩与扩展路径</text>
+  <text class="subtitle" x="600" y="80" text-anchor="middle">每一级解码都把同尺寸的编码特征复制过来，沿通道维拼接后再卷积</text>
+  <rect x="40" y="110" width="740" height="540" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="label" x="64" y="628" text-anchor="start" style="fill:#1d4ed8; font-weight:700">↓ 收缩路径</text>
+  <text class="label" x="756" y="628" text-anchor="end" style="fill:#0f766e; font-weight:700">扩展路径 ↑</text>
+  <rect x="228" y="478" width="366" height="64" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4"/>
+  <text class="small" x="604" y="515" text-anchor="start" style="fill:#c2410c">右侧放大这一级</text>
+  <rect x="88.0" y="217.0" width="124" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="name" x="150" y="236" text-anchor="middle">编码 1</text>
+  <text class="dim" x="150" y="255" text-anchor="middle">256×256×64</text>
+  <rect x="608.0" y="217.0" width="124" height="46" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="name" x="670" y="236" text-anchor="middle">解码 1</text>
+  <text class="dim" x="670" y="255" text-anchor="middle">256×256×64</text>
+  <path class="skip" d="M212.0 240 H604.0"/>
+  <text class="skiptext" x="410.0" y="232" text-anchor="middle">拼接 +64</text>
+  <rect x="138.0" y="307.0" width="124" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="name" x="200" y="326" text-anchor="middle">编码 2</text>
+  <text class="dim" x="200" y="345" text-anchor="middle">128×128×128</text>
+  <rect x="558.0" y="307.0" width="124" height="46" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="name" x="620" y="326" text-anchor="middle">解码 2</text>
+  <text class="dim" x="620" y="345" text-anchor="middle">128×128×128</text>
+  <path class="skip" d="M262.0 330 H554.0"/>
+  <text class="skiptext" x="410.0" y="322" text-anchor="middle">拼接 +128</text>
+  <rect x="188.0" y="397.0" width="124" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="name" x="250" y="416" text-anchor="middle">编码 3</text>
+  <text class="dim" x="250" y="435" text-anchor="middle">64×64×256</text>
+  <rect x="508.0" y="397.0" width="124" height="46" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="name" x="570" y="416" text-anchor="middle">解码 3</text>
+  <text class="dim" x="570" y="435" text-anchor="middle">64×64×256</text>
+  <path class="skip" d="M312.0 420 H504.0"/>
+  <text class="skiptext" x="410.0" y="412" text-anchor="middle">拼接 +256</text>
+  <rect x="238.0" y="487.0" width="124" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="name" x="300" y="506" text-anchor="middle">编码 4</text>
+  <text class="dim" x="300" y="525" text-anchor="middle">32×32×512</text>
+  <rect x="458.0" y="487.0" width="124" height="46" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="name" x="520" y="506" text-anchor="middle">解码 4</text>
+  <text class="dim" x="520" y="525" text-anchor="middle">32×32×512</text>
+  <path class="skip" d="M362.0 510 H454.0"/>
+  <text class="skiptext" x="410.0" y="502" text-anchor="middle">拼接 +512</text>
+  <rect x="348.0" y="577.0" width="124" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text class="name" x="410" y="596" text-anchor="middle">瓶颈</text>
+  <text class="dim" x="410" y="615" text-anchor="middle">16×16×1024</text>
+  <path class="arrow" d="M150 263.0 L180 304.0"/>
+  <text class="note" x="120" y="289.0" text-anchor="end">池化 ½</text>
+  <path class="arrow" d="M200 353.0 L230 394.0"/>
+  <text class="note" x="170" y="379.0" text-anchor="end">池化 ½</text>
+  <path class="arrow" d="M250 443.0 L280 484.0"/>
+  <text class="note" x="220" y="469.0" text-anchor="end">池化 ½</text>
+  <path class="arrow" d="M300 533.0 V600 H344.0"/>
+  <text class="note" x="290" y="580" text-anchor="end">池化 ½</text>
+  <path class="arrow" d="M472.0 600 H520 V536.0"/>
+  <text class="note" x="530" y="580" text-anchor="start">转置卷积 ×2</text>
+  <path class="arrow" d="M620 307.0 L650 266.0"/>
+  <text class="note" x="655" y="289.0" text-anchor="start">转置卷积 ×2</text>
+  <path class="arrow" d="M570 397.0 L600 356.0"/>
+  <text class="note" x="605" y="379.0" text-anchor="start">转置卷积 ×2</text>
+  <path class="arrow" d="M520 487.0 L550 446.0"/>
+  <text class="note" x="555" y="469.0" text-anchor="start">转置卷积 ×2</text>
+  <rect x="95.0" y="140.0" width="110" height="40" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="name" x="150" y="156" text-anchor="middle">输入</text>
+  <text class="dim" x="150" y="175" text-anchor="middle">256×256×3</text>
+  <path class="arrow" d="M150 180 V214.0"/>
+  <text class="note" x="158" y="199" text-anchor="middle"></text>
+  <rect x="615.0" y="140.0" width="110" height="40" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="name" x="670" y="156" text-anchor="middle">输出</text>
+  <text class="dim" x="670" y="175" text-anchor="middle">256×256×C</text>
+  <path class="arrow" d="M670 217.0 V183"/>
+  <text class="note" x="680" y="204" text-anchor="start">1×1 卷积</text>
+  <rect x="800" y="110" width="360" height="540" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text class="panel-title" x="980" y="146" text-anchor="middle" style="fill:#c2410c">第 4 级解码内部</text>
+  <text class="small" x="904" y="184" text-anchor="middle">瓶颈 16×16×1024</text>
+  <path class="arrow" d="M904 192 V232"/>
+  <text class="note" x="912" y="216" text-anchor="start">转置卷积 ×2</text>
+  <rect x="840" y="240" width="128.0" height="30" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <rect x="992" y="240" width="128.0" height="30" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="small" x="904" y="290" text-anchor="middle">上采样结果</text>
+  <text class="dim" x="904" y="308" text-anchor="middle">32×32×512</text>
+  <text class="small" x="1056" y="290" text-anchor="middle">编码 4（复制）</text>
+  <text class="dim" x="1056" y="308" text-anchor="middle">32×32×512</text>
+  <text class="small" x="1056" y="184" text-anchor="middle" style="fill:#7c3aed">来自收缩路径</text>
+  <path class="skip" d="M1056 192 V232"/>
+  <path class="arrow" d="M904 318 L960 362"/>
+  <path class="arrow" d="M1056 318 L1000 362"/>
+  <text class="dim" x="980" y="346" text-anchor="middle"></text>
+  <text class="code" x="980" y="395" text-anchor="middle">torch.cat(dim=1)</text>
+  <rect x="852" y="406" width="128.0" height="30" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <rect x="980" y="406" width="128.0" height="30" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text class="label" x="980" y="456" text-anchor="middle" style="font-weight:700">32×32×1024</text>
+  <text class="small" x="980" y="476" text-anchor="middle">通道数 = 512 + 512，高宽不变</text>
+  <path class="arrow" d="M980 486 V524"/>
+  <text class="note" x="988" y="510" text-anchor="start">两次 3×3 卷积 + ReLU</text>
+  <rect x="916" y="532" width="128.0" height="30" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text class="small" x="980" y="584" text-anchor="middle">解码 4 输出 32×32×512</text>
+  <text class="code" x="980" y="612" text-anchor="middle">conv_block(1024, 512)</text>
+  <text class="dim" x="980" y="632" text-anchor="middle">输入通道必须写成两路之和</text>
+  <rect x="40" y="668" width="1120" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="small" x="600" y="698" text-anchor="middle">编码特征提供边缘和位置，上采样结果提供语义上下文；拼接保留两路表示，由后续卷积学习如何组合</text>
+  <text class="dim" x="600" y="724" text-anchor="middle">尺寸按本章 Notebook 中的 U-Net（四级、padding=1、输入 256×256）标注。原始论文用无填充卷积，输入 572×572、输出 388×388，拼接前需裁剪编码特征</text>
+</svg>
